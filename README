@@ -1,1 +1,61 @@
 自动化编程
+
+# 文件解析说明文档生成器
+
+本仓库新增一个最小可运行的 Python 命令行程序，用于解析普通文本、PDF、Excel 文件，并生成可人工打开阅读的说明文档。
+
+## 支持的输入类型
+
+- 文本：`.txt`、`.text`、`.md`
+- PDF：`.pdf`，支持可提取文本的 PDF
+- Excel：`.xlsx`、`.xls`，支持读取工作表行列内容
+
+不支持扫描版 PDF OCR、加密 PDF 解密、复杂公式计算或复杂语义摘要。
+
+## 安装依赖
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## 使用方式
+
+生成 Markdown 说明文档：
+
+```bash
+python -m doc_generator input.txt -o generated_document.md
+```
+
+同时解析多个文件：
+
+```bash
+python -m doc_generator input.txt input.pdf input.xlsx -o generated_document.md
+```
+
+生成纯文本说明文档：
+
+```bash
+python -m doc_generator input.xlsx -o generated_document.txt
+```
+
+如果未指定输出路径，默认生成 `generated_document.md`。
+
+## 错误处理
+
+程序会对以下情况输出明确错误信息，并尽量继续处理其他输入文件：
+
+- 文件不存在
+- 输入不是普通文件
+- 文件类型不支持
+- 文本编码无法读取
+- PDF 或 Excel 解析失败
+- 说明文档写入失败
+
+当任一输入文件解析失败时，程序仍会生成包含错误信息的说明文档，并返回非零退出码。
+
+## 运行测试
+
+```bash
+python -m py_compile doc_generator/*.py
+python -m unittest discover -s tests
+```

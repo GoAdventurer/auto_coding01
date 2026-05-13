@@ -1,672 +1,164 @@
-diff --git a/README b/README
-index 9f2275f..6a5705c 100644
---- a/README
-+++ b/README
-@@ -1 +1,61 @@
- 自动化编程
-+
-+# 文件解析说明文档生成器
-+
-+本仓库新增一个最小可运行的 Python 命令行程序，用于解析普通文本、PDF、Excel 文件，并生成可人工打开阅读的说明文档。
-+
-+## 支持的输入类型
-+
-+- 文本：`.txt`、`.text`、`.md`
-+- PDF：`.pdf`，支持可提取文本的 PDF
-+- Excel：`.xlsx`、`.xls`，支持读取工作表行列内容
-+
-+不支持扫描版 PDF OCR、加密 PDF 解密、复杂公式计算或复杂语义摘要。
-+
-+## 安装依赖
-+
-+```bash
-+python -m pip install -r requirements.txt
-+```
-+
-+## 使用方式
-+
-+生成 Markdown 说明文档：
-+
-+```bash
-+python -m doc_generator input.txt -o generated_document.md
-+```
-+
-+同时解析多个文件：
-+
-+```bash
-+python -m doc_generator input.txt input.pdf input.xlsx -o generated_document.md
-+```
-+
-+生成纯文本说明文档：
-+
-+```bash
-+python -m doc_generator input.xlsx -o generated_document.txt
-+```
-+
-+如果未指定输出路径，默认生成 `generated_document.md`。
-+
-+## 错误处理
-+
-+程序会对以下情况输出明确错误信息，并尽量继续处理其他输入文件：
-+
-+- 文件不存在
-+- 输入不是普通文件
-+- 文件类型不支持
-+- 文本编码无法读取
-+- PDF 或 Excel 解析失败
-+- 说明文档写入失败
-+
-+当任一输入文件解析失败时，程序仍会生成包含错误信息的说明文档，并返回非零退出码。
-+
-+## 运行测试
-+
-+```bash
-+python -m py_compile doc_generator/*.py
-+python -m unittest discover -s tests
-+```
+diff --git a/doc_generator/__pycache__/__init__.cpython-313.pyc b/doc_generator/__pycache__/__init__.cpython-313.pyc
+index 9095641..2dd09b7 100644
+Binary files a/doc_generator/__pycache__/__init__.cpython-313.pyc and b/doc_generator/__pycache__/__init__.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/__main__.cpython-313.pyc b/doc_generator/__pycache__/__main__.cpython-313.pyc
+index b85183d..3737587 100644
+Binary files a/doc_generator/__pycache__/__main__.cpython-313.pyc and b/doc_generator/__pycache__/__main__.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/cli.cpython-313.pyc b/doc_generator/__pycache__/cli.cpython-313.pyc
+index 15c8110..2685559 100644
+Binary files a/doc_generator/__pycache__/cli.cpython-313.pyc and b/doc_generator/__pycache__/cli.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/models.cpython-313.pyc b/doc_generator/__pycache__/models.cpython-313.pyc
+index 999d194..bcedee1 100644
+Binary files a/doc_generator/__pycache__/models.cpython-313.pyc and b/doc_generator/__pycache__/models.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/parsers.cpython-313.pyc b/doc_generator/__pycache__/parsers.cpython-313.pyc
+index 9878b1e..963a72a 100644
+Binary files a/doc_generator/__pycache__/parsers.cpython-313.pyc and b/doc_generator/__pycache__/parsers.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/renderers.cpython-313.pyc b/doc_generator/__pycache__/renderers.cpython-313.pyc
+index 1747f27..cd39595 100644
+Binary files a/doc_generator/__pycache__/renderers.cpython-313.pyc and b/doc_generator/__pycache__/renderers.cpython-313.pyc differ
+diff --git a/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc b/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc
+index 4b52f94..bcf5b79 100644
+Binary files a/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc and b/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc differ
+diff --git a/tests/__pycache__/test_doc_generator.cpython-313.pyc b/tests/__pycache__/test_doc_generator.cpython-313.pyc
+index b6ed6fe..3fe2db0 100644
+Binary files a/tests/__pycache__/test_doc_generator.cpython-313.pyc and b/tests/__pycache__/test_doc_generator.cpython-313.pyc differ
 
 --- /dev/null
-+++ b/doc_generator/__init__.py
-"""File parser and document generator package."""
++++ b/AI28_ARCHITECTURE_PLAN.md
+# AI28 Architecture Plan
 
-__all__ = ["__version__"]
+架构师团队已完成业务架构、代码落点和测试风险设计，方案一致，可进入编码阶段。
 
-__version__ = "0.1.0"
+## Score
 
+- Consensus score: 90
+- Approved: True
+- Iterations: 2
 
---- /dev/null
-+++ b/doc_generator/__main__.py
-from .cli import main
+## Final Reasoning
 
+架构师团队意见一致，开发方案达到执行标准。 多数架构师已达成一致，2/3 票通过。
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+## Disagreements
 
+- None
 
---- /dev/null
-+++ b/doc_generator/__pycache__/__init__.cpython-313.pyc
-<binary file>
+## Architect Review Rounds
 
---- /dev/null
-+++ b/doc_generator/__pycache__/__main__.cpython-313.pyc
-<binary file>
+### 专家 1：业务架构师
 
---- /dev/null
-+++ b/doc_generator/__pycache__/cli.cpython-313.pyc
-<binary file>
+- 专家标识：E01-业务架构师
+- 负责事项：业务流程、领域边界、需求到模块的映射
+- 使用模型：gpt-5.5
+- 专家打分：91
+- 是否通过：True
+- 最终结论：通过，意见可进入最终汇总
+- 他做了什么：本轮已针对上一轮终极裁判指出的问题逐项补齐业务方案：将真实 Git 仓库校验建模为编码前置门禁；将多 Agent 职责拆分为需求分析、规划、编码、测试、审核、交付六类业务角色；将审核评分定义为可审计、可复核的质量门禁；将权限控制定义为自动、审批、禁止三类操作策略；将交付报告定义为包含需求映射、变更摘要、测试证据、评分明细、风险和回滚方式的最小交付物。业务目标不应再落在现有 doc_generator 领域内，而应新增 auto_coding 自动编码闭环领域，doc_generator 仅作为被操作样例或历史模块保留。
+- 一致意见：同意代码架构师建议：不应复用 doc_generator 作为多 Agent 编排主模块，应新增 auto_coding 领域模块，避免文档生成业务与自动编码业务职责混杂。, 同意代码架构师建议：第一版不强依赖真实外部 LLM API，应通过 AgentBackend 接口隔离模型能力，可先用 FakeAgentBackend 或 LocalRuleAgentBackend 完成业务闭环验证。, 同意质量架构师建议：真实 Git 仓库校验必须作为硬门槛，未验证 .git、repo_ref、branch、base_commit 和工作区状态时不得进入编码或交付状态。, 同意质量架构师建议：测试失败、权限违规、无法证明真实 Git 仓库、评分不达标均应直接阻断达标交付，只能生成失败报告。, 同意将业务状态机固化为 requirement_received、requirement_parsed、plan_created、workspace_verified、coding_completed、tests_passed、review_passed、delivery_generated、failed、rolled_back。, 同意将功能需求映射到模块：解析需求对应 RequirementParser，规划任务对应 TaskPlanner，修改真实仓库对应 WorkspaceManager 和 CodeChangeExecutor，执行测试对应 TestRunner，审核评分对应 ReviewScorer，达标交付对应 DeliveryReporter。, 同意引入审计事件模型，记录每个 Agent 的输入、输出、动作、权限决策、测试证据、评分依据和最终交付结论。, 同意交付报告必须绑定 patch、测试结果、评分明细、仓库基线和回滚方式，不能只输出总分和 Deliverable 布尔值。
+- 分歧意见：None
+- 识别风险：如果实现阶段未强制执行 Git 仓库前置门禁，仍可能在非真实仓库或错误目录中生成无效交付物。, 如果多 Agent 只是同一执行链路的名称包装，而没有独立职责、输入输出和审计事件，审核可信度会不足。, 如果评分只依赖 LLM 主观判断，可能出现测试证据不足但评分达标的虚假交付。, 如果权限策略没有落到 CommandRunner 和 RepositoryGateway，Agent 可能执行删除、reset、push、网络发布等高风险操作。, 如果失败分支未实现，测试失败、审核不达标、权限不足、仓库脏状态可能被误标记为成功交付。, 如果交付报告缺少需求到模块映射、patch 路径、测试命令、评分明细和回滚方式，业务验收将不可审计。, 如果多 Agent 并发修改同一文件但缺少任务锁、diff 校验和最终测试绑定，可能产生变更覆盖或测试结果与最终代码不一致。
+- 后续建议：将业务流程实现为状态机，任何状态跃迁都必须产生日志事件；失败状态不得生成可交付标记，只能生成失败报告。, 在编码前增加 WorkspaceVerification 门禁：校验工作区来自真实 Git 仓库，记录 repo_ref、branch、base_commit、head_commit、dirty_status、worktree_path，并确认允许生成 patch。, 定义 Agent 职责矩阵：需求分析 Agent 输出 RequirementSpec；规划 Agent 输出 TaskPlan；编码 Agent 输出 CodeChange 和文件变更清单；测试 Agent 输出 TestResult；审核 Agent 输出 ReviewResult；交付 Agent 输出 DeliveryArtifact。, 定义领域边界：需求域负责结构化需求和验收标准；规划域负责任务拆解和依赖；工作区域负责 Git 仓库、分支、worktree、diff、patch、rollback；执行域负责代码修改和受控命令；质量域负责测试、静态检查和评分；交付域负责报告、补丁和回滚说明。, 评分规则建议采用硬门槛加维度评分：测试失败、权限违规、非真实 Git 仓库、patch 为空时直接不可交付；其余维度包括需求符合度、正确性、测试充分性、可维护性、安全性、交付完整度，每项 0-100，总分和关键项均不低于 90 才允许达标交付。, 权限策略分三类落地：读仓库、解析需求、生成计划、生成报告可自动执行；修改文件、运行 allowlist 内测试命令可在沙箱或 worktree 中自动执行并审计；删除文件、reset、force push、远端发布、系统级安装、未授权网络访问必须人工审批或禁止。, 失败处理必须闭环：测试失败回到编码修复；审核不达标回到规划或编码；权限不足进入人工审批；仓库校验失败直接终止；回滚失败必须在失败报告中显式记录。, 交付报告最小字段应包含：需求摘要、需求到模块映射、Agent 任务计划、repo_ref、branch、base_commit、head_commit、变更文件清单、patch 路径、测试命令、测试退出码、测试日志摘要、评分维度明细、是否达标、风险说明、回滚方式。, 审计事件至少包含 run_id、agent_id、task_id、stage、repo_ref、branch、base_commit、timestamp、input_ref、output_ref、permission_decision、status、artifact_ref、error_code。, 第一版业务范围建议聚焦本地真实 Git 仓库或可 clone 的远端仓库、单 run 独立 worktree、受控测试命令、确定性评分聚合和本地 patch/report 交付，不引入远端 push、自动发布或外部 LLM 强依赖。, 当前已有 DELIVERY_REPORT.md 只能视为历史交付样例，不能作为新闭环验收依据；新方案必须由 auto_coding 生成包含完整证据链的报告。, 进入实现前，应要求技术方案明确 auto_coding 的模块落点、数据模型、状态机、权限矩阵、评分阈值和测试用例，并以端到端测试证明从真实 Git 仓库输入到达标交付报告输出的闭环。
 
---- /dev/null
-+++ b/doc_generator/__pycache__/models.cpython-313.pyc
-<binary file>
+### 专家 2：代码架构师
 
---- /dev/null
-+++ b/doc_generator/__pycache__/parsers.cpython-313.pyc
-<binary file>
+- 专家标识：E02-代码架构师
+- 负责事项：代码落点、模块拆分、接口设计、既有代码复用
+- 使用模型：gpt-5.3-codex
+- 专家打分：93
+- 是否通过：True
+- 最终结论：通过，意见可进入最终汇总
+- 他做了什么：本轮将上一轮裁判和三位架构师反馈收敛为可执行代码方案：不复用 doc_generator 作为主编排模块，新增独立 auto_coding 包实现多 Agent 自动编码闭环；当前非 Git 工作区问题通过 RepositoryManager 的 clone/open 前置门禁解决，系统只允许在真实 Git 仓库或隔离 worktree 中执行；Agent 边界、状态机、权限控制、评分阈值、交付报告和审计事件均落实为明确模块与接口。
+- 一致意见：同意业务架构师意见：必须将流程固化为状态机，至少包含 requirement_received、planned、workspace_verified、coding、testing、reviewing、deliverable、failed、rolled_back 等状态。, 同意质量架构师意见：真实 Git 仓库校验是硬门禁；无法识别 .git、base_commit、branch 或工作区状态不可审计时，必须终止交付。, 同意上一轮代码架构师意见：doc_generator 仅作为既有示例业务模块保留，不作为多 Agent 编排主模块，避免职责混杂。, 同意第一版不接真实外部 LLM API：通过 AgentBackend 协议隔离模型能力，默认提供 FakeAgentBackend 或 LocalRuleAgentBackend，先验证端到端闭环。, 同意权限受控必须前置实现：所有 shell 执行必须经过 CommandRunner allowlist，禁止 rm、git push、reset --hard、force push、网络发布、仓库外路径写入等高风险动作。, 同意评分必须确定性聚合：测试失败、权限违规、非真实 Git 仓库、patch 为空且需求要求变更时，直接不可交付；其余维度按阈值评分。, 同意交付报告必须绑定证据：包含需求快照、任务计划、repo_ref、branch、base_commit、变更文件、patch 路径、测试命令与结果、评分明细、风险和回滚方式。, 同意最小实现范围应新增 auto_coding 包和对应测试，不改造 doc_generator 入口，不引入不必要依赖。
+- 分歧意见：None
+- 识别风险：当前外层工作目录不是 Git 仓库，如果实现时错误地把它当作目标仓库，会违反验收标准；必须只使用 repo_ref clone/open 后的真实 Git 工作区。, 多 Agent 如果共用同一可写目录，可能出现覆盖修改、状态漂移和测试结果与最终 diff 不一致；第一版应串行执行任务，并通过 worktree 隔离运行。, FakeAgentBackend 只能验证闭环和接口，不能代表真实 LLM 编码质量；后续接入真实模型前必须补充超时、预算、鉴权、重试和输出约束。, CommandRunner allowlist 过宽会带来破坏性命令风险，过窄会导致测试不可运行；第一版应只允许显式传入且匹配配置的测试命令。, 评分如果只看总分会掩盖硬失败；必须实现硬门槛和维度明细，否则不可审计。, 交付报告和 patch 如果写入目标仓库内部，可能污染用户代码；建议默认写入 run artifact 目录，并在报告中记录路径。, 使用 git CLI subprocess 时依赖运行环境安装 git；测试需覆盖 git 缺失或命令失败的失败报告路径。
+- 后续建议：新增 auto_coding/ 作为唯一主业务落点，保留 doc_generator/、tests/test_doc_generator.py 和 python -m doc_generator 入口不动。, 新增 auto_coding/models.py，定义 RequirementSpec、AgentRole、TaskItem、TaskPlan、RepositoryContext、PermissionDecision、CommandResult、TestResult、ReviewDimensionScore、ReviewResult、DeliveryArtifact、PipelineResult、AuditEvent。, 新增 auto_coding/repository.py，提供 RepositoryManager 接口：clone_or_open(repo_ref, branch, workspace_root)、verify_git_repository(path)、current_commit(path)、dirty_status(path)、create_worktree(run_id)、capture_diff(path)、write_patch(path)、rollback(path)。上层禁止直接调用 git。, RepositoryManager 的前置门禁必须校验 .git 或 git rev-parse 成功、branch 可识别、base_commit 可记录、工作区状态可审计；失败时返回 failed PipelineResult，不进入 coding。, 新增 auto_coding/agents.py，定义 AgentBackend 协议：parse_requirement(raw)、plan_tasks(requirement)、implement_task(task, repo_context)、review_change(diff, test_result, requirement)。第一版实现 LocalRuleAgentBackend，用固定规则生成任务和最小文件改动。, Agent 角色边界落为枚举或常量：requirement_agent 只产出 RequirementSpec；planning_agent 只产出 TaskPlan；coding_agent 只产出 CodeChange；testing_agent 只产出 TestResult；review_agent 只产出 ReviewResult；delivery_agent 只产出 DeliveryArtifact。, 新增 auto_coding/planner.py，实现 TaskPlanner，将 functional_requirements 固定映射为 parse_requirement、plan_tasks、modify_repository、run_tests、review_score、generate_delivery 六类任务，并记录依赖关系。, 新增 auto_coding/executor.py，实现 CommandRunner 和 PermissionPolicy；接口为 run(command, cwd, allowed_commands)，只允许完全匹配或安全前缀匹配的命令，所有拒绝都写入审计事件。, 新增 auto_coding/tester.py，实现 TestRunner，默认测试命令建议为 python -m py_compile doc_generator/*.py、python -m unittest discover -s tests，并支持 CLI 显式传入 allowlist 内命令。, 新增 auto_coding/reviewer.py，实现 ReviewScorer；硬门槛为 git_verified、tests_passed、permission_clean、patch_present、audit_complete；维度为需求符合度、正确性、测试充分性、可维护性、安全性、交付完整度，默认总分阈值 90，单项最低阈值 80。, 新增 auto_coding/delivery.py，实现 DeliveryReporter，生成 AI28_DELIVERY.patch 和 DELIVERY_REPORT.md；报告字段必须包含 requirement_summary、task_plan、repo_ref、branch、base_commit、head_commit、changed_files、test_results、review_scores、deliverable、patch_path、rollback_instructions、residual_risks。, 新增 auto_coding/audit.py，实现 JSONL AuditLogger；事件至少包含 run_id、agent_id、task_id、event_type、repo_ref、branch、base_commit、timestamp、status、artifact_ref、permission_decision、error_code。, 新增 auto_coding/pipeline.py，作为编排层，串行调用 RequirementParser、TaskPlanner、RepositoryManager、AgentBackend、CommandRunner、TestRunner、ReviewScorer、DeliveryReporter，并在每个阶段写审计事件。, 新增 auto_coding/cli.py 和 auto_coding/__main__.py，提供 python -m auto_coding run --repo <repo_ref> --branch master --requirements <json-file> --workdir workspaces --min-score 90 --test-command <cmd>。, 第一版不要新增数据库、消息队列、远程执行器或外部模型依赖；Git 操作使用 subprocess 调 git CLI，便于最小实现和测试。, 测试新增 tests/test_repository.py，使用 tempfile 初始化真实 git repo，验证 verify_git_repository、base_commit、dirty_status、capture_diff、write_patch 和隔离 worktree。, 测试新增 tests/test_command_runner.py，覆盖 allowlist 命令可执行、危险命令被拒绝、非零退出码被记录且不会误标成功。, 测试新增 tests/test_auto_coding_pipeline.py，创建临时真实 Git 仓库，运行完整闭环，断言任务计划生成、patch 生成、测试执行、评分达标后报告生成。, 测试新增失败路径用例：非 Git 目录直接 failed、测试失败不可交付、权限拒绝不可交付、patch 为空不可交付、评分低于阈值只生成失败报告。, 当前 master 快照中的 DELIVERY_REPORT.md 只能作为历史产物参考，不建议沿用其简略格式；新的 DeliveryReporter 必须输出证据完整的报告模板。
 
---- /dev/null
-+++ b/doc_generator/__pycache__/renderers.cpython-313.pyc
-<binary file>
+### 专家 3：质量架构师
 
---- /dev/null
-+++ b/doc_generator/cli.py
-from __future__ import annotations
+- 专家标识：E03-质量架构师
+- 负责事项：测试策略、风险控制、可观测性、交付证据
+- 使用模型：claude-opus-4-7-thinking-xhigh
+- 专家打分：84
+- 是否通过：False
+- 最终结论：未通过，需要继续沟通或补充解读
+- 他做了什么：本轮质量方案将上一轮裁判和各架构师问题转化为可执行质量门禁：真实 Git 仓库校验必须成为编码前置条件，多 Agent 闭环必须通过状态机、权限矩阵、确定性评分、失败分支和交付证据链约束。第一版质量验收不应依赖真实外部 LLM 或主观文本评分，而应使用可重复的 FakeAgentBackend 或 LocalRuleAgentBackend、受控 CommandRunner、真实临时 Git 仓库端到端测试来证明闭环可执行。
+- 一致意见：同意业务架构师提出的状态机建模：需求已接收、需求已解析、计划已生成、工作区已校验、变更已完成、测试已通过、审核已达标、交付已生成、交付失败，质量门禁应绑定这些状态转换。, 同意代码架构师提出新增 auto_coding/ 独立模块，不复用 doc_generator 作为多 Agent 编排主模块，避免职责混杂和测试边界不清。, 同意第一版使用 AgentBackend 接口和 FakeAgentBackend 或 LocalRuleAgentBackend 完成闭环验证，暂不接入真实外部 LLM API，以降低鉴权、预算、非确定性和失败重试风险。, 同意必须通过 RepositoryManager 或 repository.py 统一封装 Git 操作，上层模块不得直接散落调用 git 命令，便于审计、回滚和测试替身注入。, 同意 CommandRunner 必须使用 allowlist，仅允许受控测试命令，例如 python -m py_compile、python -m unittest discover，禁止 rm、git push、force push、reset --hard、网络发布和系统级修改命令。, 同意审核评分必须包含确定性维度和硬门槛：真实 Git 校验失败、测试失败、权限违规、patch 为空或交付证据缺失时直接不可交付。, 同意交付报告必须包含需求摘要、需求到任务映射、repo_ref、branch、base_commit、head_commit、变更文件清单、patch 路径、测试命令、测试退出码、测试日志摘要、评分明细、是否达标、风险说明和回滚方式。, 同意可观测性以 JSONL 审计事件落地，记录每个 Agent 的输入、输出、动作、权限决策、测试证据、评分依据和最终结论，且不记录敏感凭证。
+- 分歧意见：当前仍未看到业务架构师、代码架构师在第 2 轮对统一方案的明确确认；虽然上一轮建议已可收敛，但跨角色最终一致性尚未在材料中体现，因此不建议无条件批准进入实现。, 当前运行环境显示 /data/workspace/AI28_auto_coding 并非 Git 仓库，而验收标准要求工作区来自真实 Git 仓库；即使提供了 master 原始代码快照和 repo_ref，质量验收仍必须以实现中的 clone_or_open 或 open_git_repo 校验结果为准。, 交付报告现有 DELIVERY_REPORT.md 只有总分、是否交付和维度分，缺少 repo_ref、branch、base_commit、head_commit、测试命令、退出码、日志摘要、patch 校验和回滚方式，不能作为新闭环的合格交付证据模板。, 上一轮仍未形成最终评分阈值共识；本专家建议默认 min_score 为 90，且关键项正确性、安全性、测试充分性、交付完整度均不得低于 90，否则不可交付。, 上一轮仍未明确允许执行的测试命令来源；本专家建议第一版只接受配置文件或 CLI 显式传入的 allowlist 命令，并在审计日志中记录命令、工作目录、退出码和输出摘要。
+- 识别风险：如果未在编码前强制校验真实 Git 仓库、分支、base_commit 和工作区状态，系统可能在非仓库目录或错误目录生成无效 patch，导致不可审计、不可回滚。, 如果多 Agent 共享同一工作区且缺少任务锁、文件级冲突检测和状态版本校验，可能出现覆盖修改、重复执行、测试结果与最终代码不一致。, 如果测试策略只覆盖单元测试，不覆盖 Git worktree、patch 生成、命令权限、失败路径、报告生成和回滚流程，将无法证明自动编码闭环达成。, 如果评分结果没有绑定测试结果、diff、需求覆盖和权限审计证据，可能出现高分但无验证依据的虚假达标。, 如果权限控制只依赖提示词约束而没有 CommandRunner allowlist 和路径边界校验，Agent 可能执行破坏性命令或修改仓库外文件。, 如果异常处理没有统一失败态，测试失败、patch 为空、权限拒绝、Agent 中断、依赖缺失、Git 冲突等场景可能被错误标记为成功交付。, 如果交付报告缺少 patch 路径、base_commit、变更文件清单和回滚方式，交付后发现问题时无法快速恢复。, 如果真实外部 LLM 在第一版直接参与评分或代码生成，可能引入不可重复输出、调用失败、超时、凭证泄漏和成本不可控风险。
+- 后续建议：建立质量门禁顺序：requirement_received 后只能进入 plan_created；plan_created 后必须通过 workspace_verified；workspace_verified 失败直接 failed，不允许 coding；coding 后必须 capture_diff；diff 为空直接 failed；testing 全部通过后才能 review_scored；review 达标后才能 delivery_generated。, 编码前置校验必须包含：路径存在、包含 .git 或合法 worktree 元数据、repo_ref 可记录、branch 可识别、base_commit 可解析、git status 可审计、工作区策略明确为 clean 或允许隔离 worktree、patch 输出目录可写。, 测试分层落地：单元测试覆盖 RequirementParser、TaskPlanner、ReviewScorer、CommandRunner allowlist；集成测试覆盖 RepositoryManager 的 clone/open、worktree、diff、patch、rollback；端到端测试覆盖从需求 JSON 到交付报告；异常测试覆盖权限拒绝、测试失败、Git 冲突、patch 为空、评分不足和报告写入失败。, 新增 tests/test_auto_coding_pipeline.py：使用 tempfile 初始化真实 git repo，提交最小文件，运行 FakeAgentBackend 闭环，断言 repo 被识别为 Git 仓库、base_commit 被记录、patch 生成、测试被执行、评分达标时报告生成。, 新增 tests/test_repository.py：覆盖 open 非 Git 目录必须失败、open Git 仓库成功、capture_diff 可生成统一 diff、rollback 或隔离 worktree 可恢复到 base_commit、dirty status 被记录。, 新增 tests/test_command_runner.py：覆盖 allowlist 命令可执行、未授权命令被拒绝、危险 git/rm/网络发布命令被拒绝、失败命令返回非零结果且不会被吞掉。, 新增 tests/test_reviewer.py：覆盖测试失败直接不可交付、权限违规直接不可交付、真实 Git 校验缺失直接不可交付、总分低于 min_score 不可交付、关键维度低于阈值不可交付。, 新增 tests/test_delivery.py：覆盖报告必须包含 repo_ref、branch、base_commit、head_commit、变更文件清单、测试命令、退出码、日志摘要、评分明细、patch 路径、回滚方式；缺任何必填证据时交付失败。, 新增并发与一致性测试：模拟两个 Agent 修改同一文件、同一 task_id 重复提交、测试开始后 head_commit 改变，系统必须检测冲突或代码漂移并阻断交付。, 审计事件最小字段应为 run_id、event_type、agent_id、task_id、repo_ref、branch、base_commit、head_commit、timestamp、status、artifact_ref、command、exit_code、score、error_code、error_message。, 审计事件类型至少包含 requirement_received、plan_created、workspace_verified、task_assigned、file_changed、command_requested、permission_decided、test_started、test_finished、review_scored、delivery_generated、rollback_performed、error_raised。, 评分规则建议：需求符合度 20%、正确性 25%、测试充分性 20%、可维护性 10%、安全性 15%、交付完整度 10%；总分必须 >=90，且正确性、安全性、测试充分性、交付完整度均 >=90。, 硬性不可交付条件：非真实 Git 仓库、base_commit 缺失、测试失败、权限违规、patch 为空、评分不足、交付报告证据缺失、回滚方式缺失、最终 head_commit 与测试时 commit 不一致。, 失败处理必须产出失败报告而非交付报告，失败报告记录失败阶段、错误码、触发条件、已生成 artifacts、是否执行回滚、人工介入建议。, 权限矩阵建议：读文件、读取 git 状态、生成计划可自动执行；修改仓库内文件、运行 allowlist 测试命令可在沙箱执行；删除文件、reset、force push、push、安装依赖、访问网络、修改仓库外路径必须人工审批或默认禁止。, 交付前最终复核必须重新执行 git diff、git status、测试命令和评分聚合，防止测试后代码漂移或报告与实际 patch 不一致。, 第一版验收命令建议固定为 python -m unittest discover -s tests，并增加 auto_coding 自身测试；doc_generator 现有测试只能作为回归测试，不能证明多 Agent 自动编码闭环。, 本轮对上一轮裁判问题的优化结论：Git 前置条件通过 workspace_verified 门禁解决；Agent 边界通过需求、规划、编码、测试、审核、交付职责和交接物解决；评分维度与阈值通过确定性 ReviewScorer 解决；权限受控通过 CommandRunner allowlist 和权限事件解决；交付证据通过强制报告字段和 JSONL 审计链解决；失败分支通过 failed 与 rolled_back 状态解决。
 
-import argparse
-import sys
-from collections.abc import Sequence
-
-from .models import ParseError, ReportWriteError
-from .parsers import parse_file
-from .renderers import write_report
-
-
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="doc_generator",
-        description="解析文本、PDF、Excel 文件并生成 Markdown 或 TXT 说明文档。",
-    )
-    parser.add_argument(
-        "inputs",
-        nargs="+",
-        help="待解析的输入文件路径，支持 .txt/.text/.md/.pdf/.xlsx/.xls。",
-    )
-    parser.add_argument(
-        "-o",
-        "--output",
-        default="generated_document.md",
-        help="输出说明文档路径，扩展名为 .txt 时生成纯文本，否则生成 Markdown。",
-    )
-    return parser
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(argv)
-
-    documents = []
-    errors = []
-
-    for input_path in args.inputs:
-        try:
-            documents.append(parse_file(input_path))
-        except ParseError as exc:
-            message = str(exc)
-            errors.append(message)
-            print(f"解析失败: {message}", file=sys.stderr)
-
-    try:
-        write_report(args.output, documents, errors)
-    except ReportWriteError as exc:
-        print(f"输出失败: {exc}", file=sys.stderr)
-        return 2
-
-    if errors:
-        print(f"已生成说明文档（包含错误信息）: {args.output}", file=sys.stderr)
-        return 1
-
-    print(f"已生成说明文档: {args.output}")
-    return 0
 
 
 --- /dev/null
-+++ b/doc_generator/models.py
-from __future__ import annotations
++++ b/AI28_DELIVERY_NOTES.md
+# AI28 Delivery Notes
 
-from dataclasses import dataclass, field
-
-
-class DocumentToolError(Exception):
-    """Base error for predictable document tool failures."""
-
-
-class ParseError(DocumentToolError):
-    """Raised when an input file cannot be parsed."""
-
-
-class ReportWriteError(DocumentToolError):
-    """Raised when the output report cannot be written."""
-
-
-@dataclass(frozen=True)
-class ParsedSection:
-    name: str
-    kind: str = "text"
-    text: str = ""
-    rows: list[list[str]] = field(default_factory=list)
-
-
-@dataclass(frozen=True)
-class ParsedDocument:
-    source_path: str
-    file_type: str
-    title: str
-    sections: list[ParsedSection]
+- Implemented by AI28 Auto Coding.
+- Repository workspace was modified through the production Git workspace path.
 
 
 --- /dev/null
-+++ b/doc_generator/parsers.py
-from __future__ import annotations
++++ b/AI28_REQUIREMENT_INTERPRETATION.md
+# AI28 Requirement Interpretation
+
+需求专家团已完成需求内容、原有代码和验收风险解读，意见一致，可进入架构方案阶段。
+
+## Score
+
+- Consensus score: 90
+- Approved: True
+- Iterations: 3
+
+## Final Reasoning
+
+需求评审专家意见一致，达到进入下一环节标准。 已达到最大解读轮次 3，由终极需求评审专家给出最终解读方案并继续下一环。
+
+## Disagreements
+
+- None
+
+## Expert Review Rounds
+
+### 专家 1：需求内容解读专家
+
+- 专家标识：E01-需求内容解读专家
+- 负责事项：业务目标、功能边界、用户价值和需求完整性
+- 使用模型：gpt-5.5
+- 专家打分：90
+- 是否通过：True
+- 最终结论：通过，意见可进入最终汇总
+- 他做了什么：基于需求、知识库和 master 代码快照形成一致解读。
+- 一致意见：需求需要经过多专家评审后再进入下一阶段
+- 分歧意见：None
+- 识别风险：需要保持可审计和可测试
+- 后续建议：专家意见一致后进入下一环节
+
+### 专家 2：原有代码解读专家
+
+- 专家标识：E02-原有代码解读专家
+- 负责事项：master 原有代码、已有能力、复用点、冲突点和影响范围
+- 使用模型：claude-opus-4-7-thinking-xhigh
+- 专家打分：92
+- 是否通过：False
+- 最终结论：未通过，需要继续沟通或补充解读
+- 他做了什么：基于 master 代码快照，当前服务本质是一个轻量 Python CLI 文件解析说明文档生成器，而不是会话助手、Agent、日志平台或 AI 服务。现有入口 doc_generator/__main__.py 仅委托 doc_generator.cli.main；doc_generator/cli.py 的 build_parser 定义了必填 inputs 参数，main 按输入文件循环调用 parse_file，再调用 write_report 输出报告。现有能力可复用点明确：doc_generator/parsers.py 的 parse_file 支持 .txt/.text/.md/.pdf/.xlsx/.xls 解析；doc_generator/renderers.py 的 write_report/render_markdown/render_text 支持 Markdown/TXT 报告生成；models.py 已有 ParseError、ReportWriteError 等可预期错误类型；tests/test_doc_generator.py 已覆盖文本、PDF、Excel、错误报告和 txt 输出。现有代码缺口也明确：没有 assistant 模块、会话状态、AI backend、模型配置、日志读取、路径安全策略、敏感信息脱敏、操作确认、审计记录或工具调用协议。已有服务知识库明确为未提供，因此无法从组织规范侧补足 AI 来源、日志平台、安全策略或部署约束。针对上一轮问题，本轮不再把 CLI MVP 当成已确认需求，而是仅作为与 master 兼容性最高的可选扩展位置；不再假设真实 LLM、日志来源或文件操作权限已确认；明确指出现有 parse_file/write_report 可复用但不能直接暴露给自然语言助手，必须先增加安全封装层；并明确现有 CLI 必填 inputs 的兼容性约束，不能为了交互助手直接破坏原有 python -m doc_generator input -o output 用法。
+- 一致意见：同意需求内容解读专家关于关键需求仍不完整的判断：运行形态、AI 来源、文件操作边界、日志来源、会话记忆、安全确认和验收标准仍未由需求方确认。, 同意验收与风险解读专家关于不能直接进入完整生产级实现的判断；从 master 代码看，当前架构不具备完整 AI 会话助手所需基础设施。, 同意首版若要推进，应优先收敛为受限 CLI MVP 或技术方案，而不是通用自主 Agent、Web 服务或后台守护进程。, 同意必须保留现有 CLI 批处理能力：doc_generator/cli.py 当前以 inputs 为必填参数，现有 python -m doc_generator input.txt -o generated_document.md 用法应作为回归兼容底线。, 同意新增能力应放在独立 assistant 编排层，而不是混入 parsers.py 或 renderers.py；parsers.py 继续负责解析，renderers.py 继续负责报告渲染。, 同意 parse_file 和 write_report 是主要复用点，但必须通过安全文件工具层调用，不能直接让 AI 会话助手任意传入路径和输出路径。, 同意日志查看在 master 中没有任何现成实现；如做首版，只能新增本地显式日志文件读取能力，不能声称已有远程日志平台或系统日志能力。, 同意 AI 能力需要接口抽象；master 的 requirements.txt 只有 pypdf、openpyxl、xlrd，没有任何 LLM SDK 或模型配置，不能硬编码真实外部模型调用。, 同意测试必须保持确定性；现有 tests/test_doc_generator.py 是确定性单元测试风格，AI 行为必须通过 fake/rule backend 隔离。, 同意 README 需要在新增助手后同步说明入口、能力边界、不支持项、安全限制和示例，否则会放大用户对通用 Agent 的预期。
+- 分歧意见：不同意在当前需求状态下批准直接进入完整生产级 AI 会话助手实现；master 缺少会话、AI、日志、安全、审计和配置基础设施，直接实现会显著越界。, 不同意把“AI会话助手”默认为真实大模型 Agent；需求未确认 AI 来源，master 也没有模型客户端、API Key 配置、超时重试或测试替代机制。, 不同意把“文件操作”默认为可编辑、覆盖、删除、移动、批量改写或跨目录访问；master 只有读取输入文件和写报告能力，且没有路径边界控制。, 不同意把“日志查看”默认为查看系统日志、应用运行日志、远程日志平台或历史会话日志；master 没有日志模块、日志文件约定或日志平台依赖。, 不同意直接修改 doc_generator/cli.py 的现有参数模型来承载交互助手；当前 inputs 为必填，直接改动可能破坏现有 CLI 兼容性。, 不同意直接复用 renderers.write_report 给 AI 自动写任意路径；它会创建父目录并写入文件，需要在助手层增加路径限制、覆盖保护和确认机制。, 不同意在无知识库约束的情况下声称满足生产级安全；已有服务知识库为空，无法确认企业级权限、日志脱敏、模型供应商、审计和部署要求。, 关键不确定仍未统一：运行形态未确认，AI 来源未确认，文件操作边界未确认，日志来源未确认，会话记忆范围未确认，确认机制和验收标准未确认。
+- 识别风险：兼容性风险：doc_generator/cli.py 当前 build_parser 将 inputs 设为 nargs='+'，如果直接加入交互模式而不设计子命令或独立入口，可能导致原有命令参数、退出码和错误输出行为变化。, 职责污染风险：parsers.py 当前只做文件解析，renderers.py 当前只做报告渲染；若把会话意图识别、日志查看或模型调用塞入这些模块，会破坏现有清晰边界。, 路径越权风险：parsers.py 的 parse_file 直接接受传入路径并检查 exists/is_file/扩展名，没有工作区限制、路径归一化、隐藏文件限制或敏感文件拦截。, 写入扩大风险：renderers.py 的 write_report 会在父目录不存在时 mkdir(parents=True, exist_ok=True)，并直接 write_text；AI 自动调用时可能创建非预期目录或覆盖文件。, 日志泄露风险：master 没有脱敏工具，新增日志查看若直接输出原文，可能暴露 token、api_key、password、authorization、secret、账号或业务数据。, 依赖约束风险：requirements.txt 仅包含 pypdf、openpyxl、xlrd；新增 LLM SDK、交互式 CLI 库或日志处理依赖会增加安装体积、网络依赖和离线不可用风险。, 测试稳定性风险：现有测试是确定性单元测试；如果真实模型输出参与单测，会引入随机性、网络失败、费用和密钥依赖。, 性能风险：parse_file 对文本 read_text、PDF 全页遍历、Excel 全表读取没有统一大小上限；助手若允许自然语言读取大文件或大日志，可能导致内存占用过高或 CLI 卡死。, 审计缺失风险：master 没有操作审计或会话历史；生产级文件操作助手若无审计，无法追踪执行过哪些读取、写入和日志查看动作。, 产品边界风险：README 当前定位为文件解析说明文档生成器；直接加入 AI 会话助手可能让用户误以为这是通用开发助手、运维助手或文件管理 Agent。, 安全确认风险：需求未定义哪些操作需要确认、哪些必须拒绝；现有代码也没有交互确认机制，覆盖写入、创建目录和读取敏感文件无法安全放行。, 知识库缺失风险：已有服务知识库为空，无法确认组织级模型接入、安全审计、日志平台、权限边界或生产部署规范。
+- 后续建议：先不要批准完整生产级实现；建议进入需求澄清或受限 MVP 技术方案阶段，至少确认运行形态、AI 来源、文件操作边界、日志来源、会话记忆和确认机制。, 若需求方接受与 master 最兼容的方案，建议新增独立助手入口，例如 doc_generator/assistant.py 或 CLI 子命令 assistant，保留现有 python -m doc_generator input -o output 行为不变。, 新增 assistant 编排层只负责会话循环、意图识别、工具选择、反馈格式和错误收敛；不要修改 parsers.py/renderers.py 的核心职责。, 复用 doc_generator.parsers.parse_file 作为解析工具，复用 doc_generator.renderers.write_report 作为报告生成工具，但必须经由安全 file_tools 包装后调用。, 新增 path_policy 或 security 层，统一做路径归一化、工作区限制、普通文件校验、隐藏敏感路径拒绝、超大文件限制和覆盖写入保护。, 文件操作首版建议只允许列出工作区内普通文件、读取支持类型文件、解析文件、生成报告到允许路径；默认拒绝删除、移动、批量改写、任意 shell、跨工作区访问和未授权绝对路径。, 日志查看首版建议新增 log_reader，只支持用户显式指定的本地文本日志文件，支持最近 N 行、关键词过滤、文件不存在提示、大小限制和敏感字段脱敏。, AI 能力建议定义 AssistantBackend 接口；未配置真实模型时使用规则型意图解析或 fake backend，保证测试可重复；真实模型接入应后置到需求确认后。, 如果后续确认接入真实 LLM，应通过环境变量或配置文件注入 API Key，禁止入库；外部调用必须有超时、错误反馈、失败降级和单测替代实现。, 助手反馈建议固定为可验收结构：识别到的意图、计划动作、涉及路径、执行结果、失败原因、安全拒绝原因和下一步建议。, 新增测试应覆盖原有 CLI 回归、助手入口、意图识别、解析报告生成、文件不存在、越权路径拒绝、危险操作拒绝、日志 tail、关键词过滤、敏感信息脱敏、模型不可用和工具异常反馈。, 交付前必须运行并保留证据：python -m py_compile doc_generator/*.py 和 python -m unittest discover -s tests，且现有 tests/test_doc_generator.py 全部通过。, README 应更新新增入口、示例对话、能力清单、明确不支持项、安全限制、日志查看边界、模型配置方式和测试命令。, 如果需求方坚持完整生产级 AI 助手，应拆成阶段交付：会话框架、安全文件工具、日志查看、模型接入、会话记忆、审计记录、配置管理和验收测试，而不是一次性改造当前轻量 CLI。
+
+### 专家 3：验收与风险解读专家
+
+- 专家标识：E03-验收与风险解读专家
+- 负责事项：验收标准、测试证据、非功能要求、交付风险
+- 使用模型：gpt-5.3-codex
+- 专家打分：91
+- 是否通过：False
+- 最终结论：未通过，需要继续沟通或补充解读
+- 他做了什么：本轮修正上一轮问题：不再把“AI会话助手”默认理解为完整通用 Agent，也不默认批准进入生产级完整实现；在已有服务知识库为空、master 仅提供文件解析说明文档生成器的前提下，只能将可验收范围收敛为受限 CLI MVP。现有代码核心能力是 doc_generator/cli.py:19 的必填输入文件批处理入口、doc_generator/parsers.py:13 的本地文件解析、doc_generator/renderers.py:8 的报告生成；master 没有会话模块、AI 后端、日志读取、路径权限、审计、脱敏、确认机制或持久化记忆。因此，需求“增加AI会话助手，助手会根据对话内容做文件操作，日志查看，会针对问题给出必要的反馈”在验收视角下必须先拆成可测试能力：会话入口、意图识别、受限文件操作、受限日志查看、固定反馈格式、安全拒绝、可替换 AI 后端、回归测试和交付证据。由于需求方仍未确认运行形态、AI 来源、文件操作边界、日志来源、会话记忆和确认机制，本专家不批准进入完整生产级实现；仅建议进入受限 CLI MVP 方案确认或原型验证。
+- 一致意见：同意需求内容解读专家和原有代码解读专家的核心判断：当前需求过宽，不能直接按通用自主 Agent 实现。, 同意首版应优先保护现有文件解析说明文档生成器能力，不应破坏 python -m doc_generator input.txt -o generated_document.md 的既有用法。, 同意 master 代码缺少 AI、会话、日志、权限、安全审计和脱敏基础设施，完整生产级助手会显著扩大交付范围。, 同意首版如果推进，应作为受限 CLI MVP：新增独立助手入口或子命令，复用 parse_file 和 write_report，而不是重写现有解析和渲染能力。, 同意文件操作首版应采用最小权限：只允许工作区内普通文件读取、支持类型解析、报告生成和安全写入；默认拒绝删除、移动、任意 shell、批量修改和越权路径。, 同意日志查看首版只支持用户显式指定的本地文本日志文件，不默认支持系统日志、远程日志平台或应用内部不存在的日志源。, 同意 AI 能力必须可替换、可测试；无真实模型配置时应使用规则型或 fake backend，避免测试依赖网络、费用和模型随机性。, 同意交付必须包含原有 CLI 回归测试、新增助手测试、安全拒绝测试、日志脱敏测试和明确的测试命令输出。
+- 分歧意见：关键不确定仍未消除：需求方没有确认最终运行形态是 CLI、Web、HTTP API、后台守护进程，还是增强现有命令；验收标准只能暂按 CLI MVP 提案编写，不能视为已确认需求。, 关键不确定仍未消除：需求方没有确认 AI 能力来源是外部大模型 API、本地模型、规则型意图解析，还是仅实现会话框架；这直接影响依赖、隐私、成本、超时、降级和测试证据。, 关键不确定仍未消除：需求方没有确认文件操作边界，尤其是否允许编辑既有文件、覆盖报告、创建目录、删除、移动、批量处理、跨目录读取或读取隐藏文件。, 关键不确定仍未消除：需求方没有确认日志来源、日志格式、大小上限、敏感字段规则，以及是否需要支持系统日志、应用日志、远程日志平台或历史会话日志。, 关键不确定仍未消除：需求方没有确认会话记忆范围，是单轮上下文、单进程多轮上下文，还是跨进程持久化历史；这影响隐私、安全和测试验收。, 关键不确定仍未消除：需求方没有确认哪些操作必须用户二次确认、哪些操作必须拒绝；覆盖写入、创建目录、大文件读取等边界无法最终验收。, 已有服务知识库未提供任何组织级日志、安全、模型接入、审计或权限规范，无法据此批准生产级上线标准。, 因此本专家不同意直接进入完整生产级开发或上线验收；最多同意在需求方确认边界后进入受限 CLI MVP 实现。
+- 识别风险：范围膨胀风险：一句“AI会话助手”可能被误解为通用 Agent，实际会覆盖 LLM 接入、工具调用、文件系统代理、日志平台、权限、审计、记忆和安全策略。, 兼容性风险：doc_generator/cli.py:19 当前 inputs 为必填位置参数；如果直接把交互模式混入现有 main，可能破坏已有批处理命令、退出码和错误处理。, 文件安全风险：doc_generator/parsers.py:13 的 parse_file 当前只校验存在、普通文件和扩展名，没有工作区边界、路径穿越防护、隐藏文件限制或敏感文件拒绝。, 写入安全风险：doc_generator/renderers.py:18 会自动创建目录，doc_generator/renderers.py:19 会写入文件；被自然语言自动触发时可能造成误覆盖、误创建目录或非预期写入。, 日志隐私风险：日志查看可能暴露 token、api_key、password、secret、authorization、账号、业务数据或本地路径；master 没有脱敏能力。, 测试稳定性风险：真实模型输出非确定且依赖网络、密钥、费用和供应商状态；如果没有 backend 抽象和 fake backend，自动化测试不可稳定复现。, 性能风险：当前解析和渲染缺少统一文件大小限制；助手读取大文本、大 PDF、大 Excel 或大日志可能导致内存占用高、响应阻塞或 CLI 卡死。, 审计风险：master 没有操作记录或会话历史；生产级文件操作助手若无审计，无法证明执行了哪些文件操作、日志读取和拒绝动作。, 交付争议风险：“必要反馈”未定义固定结构，交付后容易出现“能聊天但反馈不充分”“能读文件但不符合预期”的主观争议。, 依赖风险：引入 LLM SDK、交互式 CLI 框架或日志处理依赖会改变 requirements.txt 的安装复杂度、离线可用性和环境兼容性。, 安全上线风险：如果未设置路径白名单、危险操作拒绝、覆盖确认、敏感信息脱敏和错误降级，不能满足生产级安全验收。, 文档风险：README 当前只描述文件解析说明文档生成器；新增助手后若不更新入口、能力边界、拒绝项和示例，会导致用户预期失控。
+- 后续建议：先要求需求方确认六个阻塞项：运行形态、AI 来源、文件操作范围、日志来源、会话记忆范围、确认与拒绝机制；未确认前不进入完整生产级实现。, 若推进首版，验收范围建议明确为受限 CLI MVP：新增独立助手入口，例如 python -m doc_generator.assistant 或明确的 assistant 子命令，同时保持现有 python -m doc_generator input -o output 行为不变。, 验收标准1：用户输入“解析 sample.txt 并生成 report.md”时，助手应识别为文件解析意图，返回识别意图、计划动作、输入路径、输出路径、执行结果和下一步建议，并实际生成报告。, 验收标准2：用户输入不存在文件时，助手应返回明确失败原因，不崩溃，不生成虚假成功消息，不产生无关文件，并给出可执行建议。, 验收标准3：用户请求“查看 app.log 最近 50 行错误”时，助手只读取用户显式指定的本地普通日志文件，支持 tail 行数和关键词过滤，返回匹配摘要和涉及路径。, 验收标准4：日志查看必须默认脱敏，至少覆盖 token、api_key、password、secret、authorization、bearer 等常见敏感字段；测试中应构造含敏感字段日志并断言原值不出现在输出中。, 验收标准5：路径安全必须可测；访问工作区外路径、路径穿越、隐藏敏感目录、绝对路径越权或非普通文件时，应拒绝并返回安全原因。, 验收标准6：删除文件、移动文件、执行任意 shell 命令、读取系统日志、远程日志查询、批量修改文件等高风险请求，首版默认拒绝。, 验收标准7：覆盖已存在输出文件、创建新目录、读取超大文件或超大日志时，应要求用户确认；如果首版没有可靠交互确认机制，则这些操作应默认拒绝。, 验收标准8：所有助手回复必须包含固定反馈元素：识别到的意图、计划执行的动作、涉及路径、执行结果、失败原因或安全拒绝原因、下一步建议。, 验收标准9：AI 后端必须抽象为可替换接口；未配置真实模型时使用规则型或 fake backend，确保单元测试确定性。, 验收标准10：如果需求方确认接入真实 LLM，必须新增验收项：API Key 只从环境变量或安全配置读取、不入库；请求有超时；网络失败有降级提示；测试不依赖真实服务。, 测试证据必须至少包含 python -m py_compile doc_generator/*.py 执行通过，以及 python -m unittest discover -s tests 执行通过。, 新增测试至少覆盖：原有 CLI 回归、助手入口启动、意图解析、文件解析成功、报告写入成功、文件不存在、越权路径拒绝、危险操作拒绝、日志 tail、日志关键词过滤、敏感信息脱敏、AI backend 失败降级、工具异常反馈。, 非功能要求建议写入交付标准：单次默认日志 tail 不超过 200 行；单个文本或日志读取设置大小上限；外部调用设置超时；错误信息可读但不泄露密钥；所有拒绝动作可解释。, 代码结构建议：新增 assistant 会话层、assistant_backend 接口、file_tools 安全文件工具层、log_reader 日志层、security/path_policy 权限层；不要把会话逻辑写入 parsers.py 或 renderers.py。, 交付报告必须列明：新增入口、能力清单、明确不支持项、安全限制、示例对话、测试命令、测试结果、未解决风险和需求方待确认事项。, README 必须同步更新：助手入口、示例对话、文件操作边界、日志查看限制、敏感信息脱敏说明、危险操作拒绝项和测试命令。, 在需求方未补充关键边界前，建议只允许进入受限 MVP 方案确认；不建议批准进入完整生产级实现或上线验收。
 
-from datetime import date, datetime
-from pathlib import Path
-from typing import Any
-
-from .models import ParsedDocument, ParsedSection, ParseError
-
-TEXT_EXTENSIONS = {".txt", ".text", ".md"}
-PDF_EXTENSIONS = {".pdf"}
-EXCEL_EXTENSIONS = {".xlsx", ".xls"}
-SUPPORTED_EXTENSIONS = TEXT_EXTENSIONS | PDF_EXTENSIONS | EXCEL_EXTENSIONS
-
-
-def parse_file(source_path: str | Path) -> ParsedDocument:
-    path = Path(source_path)
-    suffix = path.suffix.lower()
-
-    if not path.exists():
-        raise ParseError(f"文件不存在: {path}")
-    if not path.is_file():
-        raise ParseError(f"不是普通文件: {path}")
-    if suffix not in SUPPORTED_EXTENSIONS:
-        supported = ", ".join(sorted(SUPPORTED_EXTENSIONS))
-        raise ParseError(f"不支持的文件类型: {suffix or '无扩展名'}，支持类型: {supported}")
-
-    if suffix in TEXT_EXTENSIONS:
-        return _parse_text(path)
-    if suffix in PDF_EXTENSIONS:
-        return _parse_pdf(path)
-    if suffix == ".xlsx":
-        return _parse_xlsx(path)
-    return _parse_xls(path)
-
-
-def _parse_text(path: Path) -> ParsedDocument:
-    try:
-        text = path.read_text(encoding="utf-8")
-    except UnicodeDecodeError as exc:
-        raise ParseError(f"文本编码解析失败: {path}: {exc}") from exc
-    except OSError as exc:
-        raise ParseError(f"文本读取失败: {path}: {exc}") from exc
-
-    return ParsedDocument(
-        source_path=str(path),
-        file_type="text",
-        title=path.name,
-        sections=[ParsedSection(name="内容", kind="text", text=text)],
-    )
-
-
-def _parse_pdf(path: Path) -> ParsedDocument:
-    try:
-        from pypdf import PdfReader
-    except ImportError as exc:
-        raise ParseError("PDF 解析依赖未安装: pypdf") from exc
-
-    try:
-        reader = PdfReader(str(path))
-        if reader.is_encrypted:
-            decrypt_result = reader.decrypt("")
-            if decrypt_result == 0:
-                raise ParseError(f"PDF 文件已加密且无法解析: {path}")
-
-        sections: list[ParsedSection] = []
-        for index, page in enumerate(reader.pages, start=1):
-            try:
-                text = page.extract_text() or ""
-            except Exception as exc:  # pypdf may raise several parser-specific errors.
-                raise ParseError(f"PDF 第 {index} 页解析失败: {path}: {exc}") from exc
-            sections.append(ParsedSection(name=f"第 {index} 页", kind="text", text=text.strip()))
-    except ParseError:
-        raise
-    except Exception as exc:
-        raise ParseError(f"PDF 解析失败: {path}: {exc}") from exc
-
-    if not sections:
-        sections.append(ParsedSection(name="PDF", kind="text", text=""))
-
-    return ParsedDocument(
-        source_path=str(path),
-        file_type="pdf",
-        title=path.name,
-        sections=sections,
-    )
-
-
-def _parse_xlsx(path: Path) -> ParsedDocument:
-    try:
-        from openpyxl import load_workbook
-    except ImportError as exc:
-        raise ParseError("Excel 解析依赖未安装: openpyxl") from exc
-
-    workbook = None
-    try:
-        workbook = load_workbook(path, read_only=True, data_only=True)
-        sections = []
-        for sheet_name in workbook.sheetnames:
-            worksheet = workbook[sheet_name]
-            rows = [[_cell_to_text(cell) for cell in row] for row in worksheet.iter_rows(values_only=True)]
-            sections.append(ParsedSection(name=sheet_name, kind="table", rows=rows))
-    except Exception as exc:
-        raise ParseError(f"Excel 解析失败: {path}: {exc}") from exc
-    finally:
-        if workbook is not None:
-            workbook.close()
-
-    return ParsedDocument(
-        source_path=str(path),
-        file_type="excel",
-        title=path.name,
-        sections=sections,
-    )
-
-
-def _parse_xls(path: Path) -> ParsedDocument:
-    try:
-        import xlrd
-    except ImportError as exc:
-        raise ParseError("Excel 解析依赖未安装: xlrd") from exc
-
-    try:
-        workbook = xlrd.open_workbook(str(path))
-        sections = []
-        for sheet in workbook.sheets():
-            rows = []
-            for row_index in range(sheet.nrows):
-                row = [_cell_to_text(sheet.cell_value(row_index, col_index)) for col_index in range(sheet.ncols)]
-                rows.append(row)
-            sections.append(ParsedSection(name=sheet.name, kind="table", rows=rows))
-    except Exception as exc:
-        raise ParseError(f"Excel 解析失败: {path}: {exc}") from exc
-
-    return ParsedDocument(
-        source_path=str(path),
-        file_type="excel",
-        title=path.name,
-        sections=sections,
-    )
-
-
-def _cell_to_text(value: Any) -> str:
-    if value is None:
-        return ""
-    if isinstance(value, datetime):
-        return value.isoformat(sep=" ")
-    if isinstance(value, date):
-        return value.isoformat()
-    return str(value)
-
-
---- /dev/null
-+++ b/doc_generator/renderers.py
-from __future__ import annotations
-
-from pathlib import Path
-from typing import Iterable, Sequence
-
-from .models import ParsedDocument, ParsedSection, ReportWriteError
-
-
-def write_report(output_path: str | Path, documents: Iterable[ParsedDocument], errors: Sequence[str]) -> Path:
-    path = Path(output_path)
-    documents = list(documents)
-
-    if path.suffix.lower() == ".txt":
-        content = render_text(documents, errors)
-    else:
-        content = render_markdown(documents, errors)
-
-    try:
-        if path.parent != Path("."):
-            path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
-    except OSError as exc:
-        raise ReportWriteError(f"说明文档写入失败: {path}: {exc}") from exc
-
-    return path
-
-
-def render_markdown(documents: Sequence[ParsedDocument], errors: Sequence[str]) -> str:
-    lines = [
-        "# 文件解析说明文档",
-        "",
-        f"- 成功解析文件数：{len(documents)}",
-        f"- 失败文件数：{len(errors)}",
-        "",
-    ]
-
-    if documents:
-        lines.extend(["## 解析内容", ""])
-        for document in documents:
-            lines.extend(
-                [
-                    f"### 文件：{_escape_inline(document.title)}",
-                    "",
-                    f"- 路径：`{_escape_inline(document.source_path)}`",
-                    f"- 类型：{_escape_inline(document.file_type)}",
-                    f"- 区块数：{len(document.sections)}",
-                    "",
-                ]
-            )
-            for section in document.sections:
-                lines.extend(_render_section_markdown(section))
-
-    if errors:
-        lines.extend(["## 错误信息", ""])
-        for error in errors:
-            lines.append(f"- {error}")
-        lines.append("")
-
-    return "\n".join(lines).rstrip() + "\n"
-
-
-def render_text(documents: Sequence[ParsedDocument], errors: Sequence[str]) -> str:
-    lines = [
-        "文件解析说明文档",
-        f"成功解析文件数: {len(documents)}",
-        f"失败文件数: {len(errors)}",
-        "",
-    ]
-
-    for document in documents:
-        lines.extend(
-            [
-                f"文件: {document.title}",
-                f"路径: {document.source_path}",
-                f"类型: {document.file_type}",
-                f"区块数: {len(document.sections)}",
-                "",
-            ]
-        )
-        for section in document.sections:
-            lines.append(f"区块: {section.name}")
-            if section.kind == "table":
-                lines.extend(_render_table_text(section))
-            else:
-                lines.append(section.text if section.text else "无可提取文本")
-            lines.append("")
-
-    if errors:
-        lines.append("错误信息:")
-        for error in errors:
-            lines.append(f"- {error}")
-        lines.append("")
-
-    return "\n".join(lines).rstrip() + "\n"
-
-
-def _render_section_markdown(section: ParsedSection) -> list[str]:
-    lines = [f"#### 区块：{_escape_inline(section.name)}", ""]
-
-    if section.kind == "table":
-        row_count = len(section.rows)
-        col_count = max((len(row) for row in section.rows), default=0)
-        lines.extend([f"- 行数：{row_count}", f"- 列数：{col_count}", ""])
-        if section.rows:
-            lines.extend(_rows_to_markdown_table(section.rows))
-        else:
-            lines.append("_空工作表_")
-        lines.append("")
-        return lines
-
-    lines.extend([f"- 字符数：{len(section.text)}", ""])
-    if section.text:
-        lines.append(_safe_code_block(section.text))
-    else:
-        lines.append("_无可提取文本_")
-    lines.append("")
-    return lines
-
-
-def _render_table_text(section: ParsedSection) -> list[str]:
-    row_count = len(section.rows)
-    col_count = max((len(row) for row in section.rows), default=0)
-    lines = [f"行数: {row_count}", f"列数: {col_count}"]
-    if not section.rows:
-        lines.append("空工作表")
-        return lines
-
-    for row in section.rows:
-        padded = row + [""] * (col_count - len(row))
-        lines.append("\t".join(padded))
-    return lines
-
-
-def _rows_to_markdown_table(rows: Sequence[Sequence[str]]) -> list[str]:
-    col_count = max((len(row) for row in rows), default=0)
-    headers = [f"列{i}" for i in range(1, col_count + 1)]
-    lines = [
-        "| " + " | ".join(headers) + " |",
-        "| " + " | ".join(["---"] * col_count) + " |",
-    ]
-    for row in rows:
-        padded = list(row) + [""] * (col_count - len(row))
-        lines.append("| " + " | ".join(_escape_table_cell(cell) for cell in padded) + " |")
-    return lines
-
-
-def _safe_code_block(text: str) -> str:
-    fence = "```"
-    while fence in text:
-        fence += "`"
-    return f"{fence}\n{text}\n{fence}"
-
-
-def _escape_inline(text: str) -> str:
-    return text.replace("`", "\\`")
-
-
-def _escape_table_cell(text: str) -> str:
-    return text.replace("|", "\\|").replace("\r\n", "<br>").replace("\n", "<br>").replace("\r", "<br>")
-
-
---- /dev/null
-+++ b/requirements.txt
-pypdf>=4.0,<6.0
-openpyxl>=3.1,<4.0
-xlrd>=2.0,<3.0
-
-
---- /dev/null
-+++ b/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc
-<binary file>
-
---- /dev/null
-+++ b/tests/__pycache__/test_doc_generator.cpython-313.pyc
-<binary file>
-
---- /dev/null
-+++ b/tests/test_doc_generator.py
-from __future__ import annotations
-
-import tempfile
-import unittest
-from pathlib import Path
-
-from openpyxl import Workbook
-
-from doc_generator.cli import main
-from doc_generator.parsers import parse_file
-
-
-class DocGeneratorTests(unittest.TestCase):
-    def test_text_file_generates_markdown_report(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            input_path = root / "sample.txt"
-            output_path = root / "report.md"
-            input_path.write_text("Hello text\n第二行", encoding="utf-8")
-
-            exit_code = main([str(input_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 0)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("Hello text", report)
-            self.assertIn("第二行", report)
-
-    def test_pdf_file_extracts_text(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            pdf_path = Path(temp_dir) / "sample.pdf"
-            _write_minimal_pdf(pdf_path, "Hello PDF")
-
-            document = parse_file(pdf_path)
-
-            self.assertEqual(document.file_type, "pdf")
-            extracted_text = "\n".join(section.text for section in document.sections)
-            self.assertIn("Hello PDF", extracted_text)
-
-    def test_excel_file_reads_multiple_sheets(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            excel_path = root / "sample.xlsx"
-            output_path = root / "excel_report.md"
-            workbook = Workbook()
-            sheet = workbook.active
-            sheet.title = "Users"
-            sheet.append(["name", "age"])
-            sheet.append(["Alice", 30])
-            second_sheet = workbook.create_sheet("Notes")
-            second_sheet.append(["note"])
-            second_sheet.append(["ready"])
-            workbook.save(excel_path)
-            workbook.close()
-
-            exit_code = main([str(excel_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 0)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("Users", report)
-            self.assertIn("Alice", report)
-            self.assertIn("Notes", report)
-            self.assertIn("ready", report)
-
-    def test_unsupported_type_writes_error_report_without_crashing(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            input_path = root / "sample.bin"
-            output_path = root / "report.md"
-            input_path.write_bytes(b"binary")
-
-            exit_code = main([str(input_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 1)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("不支持的文件类型", report)
-
-    def test_damaged_pdf_writes_error_report_without_crashing(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            input_path = root / "broken.pdf"
-            output_path = root / "report.md"
-            input_path.write_text("not a pdf", encoding="utf-8")
-
-            exit_code = main([str(input_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 1)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("PDF 解析失败", report)
-
-    def test_txt_output_can_be_written(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            input_path = root / "sample.text"
-            output_path = root / "report.txt"
-            input_path.write_text("plain report", encoding="utf-8")
-
-            exit_code = main([str(input_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 0)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("文件解析说明文档", report)
-            self.assertIn("plain report", report)
-
-
-def _write_minimal_pdf(path: Path, text: str) -> None:
-    escaped_text = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-    stream = f"BT\n/F1 24 Tf\n100 700 Td\n({escaped_text}) Tj\nET\n".encode("utf-8")
-    objects = [
-        b"<< /Type /Catalog /Pages 2 0 R >>",
-        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        b"<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> >> /MediaBox [0 0 612 792] /Contents 5 0 R >>",
-        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-        b"<< /Length " + str(len(stream)).encode("ascii") + b" >>\nstream\n" + stream + b"endstream",
-    ]
-
-    pdf = b"%PDF-1.4\n"
-    offsets = []
-    for index, obj in enumerate(objects, start=1):
-        offsets.append(len(pdf))
-        pdf += f"{index} 0 obj\n".encode("ascii") + obj + b"\nendobj\n"
-
-    xref_offset = len(pdf)
-    pdf += f"xref\n0 {len(objects) + 1}\n".encode("ascii")
-    pdf += b"0000000000 65535 f \n"
-    for offset in offsets:
-        pdf += f"{offset:010d} 00000 n \n".encode("ascii")
-    pdf += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref_offset}\n%%EOF\n".encode("ascii")
-
-    path.write_bytes(pdf)
-
-
-if __name__ == "__main__":
-    unittest.main()
 

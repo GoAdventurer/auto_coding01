@@ -1,672 +1,172 @@
-diff --git a/README b/README
-index 9f2275f..6a5705c 100644
---- a/README
-+++ b/README
-@@ -1 +1,61 @@
- 自动化编程
-+
-+# 文件解析说明文档生成器
-+
-+本仓库新增一个最小可运行的 Python 命令行程序，用于解析普通文本、PDF、Excel 文件，并生成可人工打开阅读的说明文档。
-+
-+## 支持的输入类型
-+
-+- 文本：`.txt`、`.text`、`.md`
-+- PDF：`.pdf`，支持可提取文本的 PDF
-+- Excel：`.xlsx`、`.xls`，支持读取工作表行列内容
-+
-+不支持扫描版 PDF OCR、加密 PDF 解密、复杂公式计算或复杂语义摘要。
-+
-+## 安装依赖
-+
-+```bash
-+python -m pip install -r requirements.txt
-+```
-+
-+## 使用方式
-+
-+生成 Markdown 说明文档：
-+
-+```bash
-+python -m doc_generator input.txt -o generated_document.md
-+```
-+
-+同时解析多个文件：
-+
-+```bash
-+python -m doc_generator input.txt input.pdf input.xlsx -o generated_document.md
-+```
-+
-+生成纯文本说明文档：
-+
-+```bash
-+python -m doc_generator input.xlsx -o generated_document.txt
-+```
-+
-+如果未指定输出路径，默认生成 `generated_document.md`。
-+
-+## 错误处理
-+
-+程序会对以下情况输出明确错误信息，并尽量继续处理其他输入文件：
-+
-+- 文件不存在
-+- 输入不是普通文件
-+- 文件类型不支持
-+- 文本编码无法读取
-+- PDF 或 Excel 解析失败
-+- 说明文档写入失败
-+
-+当任一输入文件解析失败时，程序仍会生成包含错误信息的说明文档，并返回非零退出码。
-+
-+## 运行测试
-+
-+```bash
-+python -m py_compile doc_generator/*.py
-+python -m unittest discover -s tests
-+```
+diff --git a/doc_generator/__pycache__/__init__.cpython-313.pyc b/doc_generator/__pycache__/__init__.cpython-313.pyc
+index 9095641..8373078 100644
+Binary files a/doc_generator/__pycache__/__init__.cpython-313.pyc and b/doc_generator/__pycache__/__init__.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/__main__.cpython-313.pyc b/doc_generator/__pycache__/__main__.cpython-313.pyc
+index b85183d..0c727aa 100644
+Binary files a/doc_generator/__pycache__/__main__.cpython-313.pyc and b/doc_generator/__pycache__/__main__.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/cli.cpython-313.pyc b/doc_generator/__pycache__/cli.cpython-313.pyc
+index 15c8110..f5bc650 100644
+Binary files a/doc_generator/__pycache__/cli.cpython-313.pyc and b/doc_generator/__pycache__/cli.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/models.cpython-313.pyc b/doc_generator/__pycache__/models.cpython-313.pyc
+index 999d194..3f9e79a 100644
+Binary files a/doc_generator/__pycache__/models.cpython-313.pyc and b/doc_generator/__pycache__/models.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/parsers.cpython-313.pyc b/doc_generator/__pycache__/parsers.cpython-313.pyc
+index 9878b1e..046e6ef 100644
+Binary files a/doc_generator/__pycache__/parsers.cpython-313.pyc and b/doc_generator/__pycache__/parsers.cpython-313.pyc differ
+diff --git a/doc_generator/__pycache__/renderers.cpython-313.pyc b/doc_generator/__pycache__/renderers.cpython-313.pyc
+index 1747f27..d4831d3 100644
+Binary files a/doc_generator/__pycache__/renderers.cpython-313.pyc and b/doc_generator/__pycache__/renderers.cpython-313.pyc differ
+diff --git a/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc b/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc
+index 4b52f94..8d719af 100644
+Binary files a/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc and b/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc differ
+diff --git a/tests/__pycache__/test_doc_generator.cpython-313.pyc b/tests/__pycache__/test_doc_generator.cpython-313.pyc
+index b6ed6fe..eafa116 100644
+Binary files a/tests/__pycache__/test_doc_generator.cpython-313.pyc and b/tests/__pycache__/test_doc_generator.cpython-313.pyc differ
 
 --- /dev/null
-+++ b/doc_generator/__init__.py
-"""File parser and document generator package."""
++++ b/AI28_ARCHITECTURE_PLAN.md
+# AI28 Architecture Plan
 
-__all__ = ["__version__"]
+架构师团队已完成业务架构、代码落点和测试风险设计，方案一致，可进入编码阶段。
 
-__version__ = "0.1.0"
+## Score
 
+- Consensus score: 90
+- Approved: True
+- Iterations: 3
 
---- /dev/null
-+++ b/doc_generator/__main__.py
-from .cli import main
+## Final Reasoning
 
+架构师团队意见一致，开发方案达到执行标准。 多数架构师已达成一致，3/3 票通过。
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+## Disagreements
 
+- None
 
---- /dev/null
-+++ b/doc_generator/__pycache__/__init__.cpython-313.pyc
-<binary file>
+## Architect Review Rounds
 
---- /dev/null
-+++ b/doc_generator/__pycache__/__main__.cpython-313.pyc
-<binary file>
+### 专家 1：业务架构师
 
---- /dev/null
-+++ b/doc_generator/__pycache__/cli.cpython-313.pyc
-<binary file>
+- 专家标识：E01-业务架构师
+- 负责事项：业务流程、领域边界、需求到模块的映射
+- 使用模型：gpt-5.5
+- 专家打分：94
+- 是否通过：True
+- 最终结论：通过，意见可进入最终汇总
+- 他做了什么：本轮业务视角确认：新增 Web 能力应作为现有 CLI 文件解析说明文档生成器的旁路入口，而不是重构现有 CLI。核心业务流程固定为：用户访问首页选择文件并提交，后端在进入解析前完成扩展名、数量、大小和总量校验，将文件保存到受控临时任务目录，复用 parse_file 解析，构造脱敏 ParsedDocument 副本后复用 write_report 生成 Markdown 报告，页面仅展示状态、成功数、失败数、错误摘要和下载链接，用户通过高熵 task_id/report_id 下载报告。上一轮终极裁判指出的 Web 技术栈、启动配置、默认限制、清理策略、source_path 脱敏格式、软超时边界和无认证安全表述，本轮业务侧全部收敛到明确方案：采用 Flask，默认 127.0.0.1:8000，环境变量配置，默认限制为单文件 10MB、单次总量 30MB、最多 5 个文件、软超时 60 秒，source_path 脱敏为 upload/<safe-display-name>，默认保留 24 小时，服务启动和每次上传前执行过期清理，无认证场景仅承诺高熵 ID 级和请求级隔离，不承诺用户级权限。
+- 一致意见：同意采用独立 Web 入口模块 doc_generator/web.py，并提供 create_app(config=None)，避免导入即启动服务，保持 doc_generator/__main__.py、cli.py、parse_file 和 write_report 既有行为不变。, 同意本期 Web 技术栈定版为 Flask，并在 requirements.txt 中增加 Flask>=3.0,<4.0；测试统一基于 Flask test_client，不引入真实浏览器测试依赖。, 同意默认启动地址定版为 127.0.0.1:8000，启动命令和安装命令必须写入 README，HOST、PORT、TEMP_ROOT、MAX_FILE_SIZE、MAX_TOTAL_SIZE、MAX_FILES、REQUEST_TIMEOUT_SECONDS、RETENTION_SECONDS 通过环境变量覆盖。, 同意上传扩展名白名单必须直接来自或等价绑定 doc_generator.parsers.SUPPORTED_EXTENSIONS，仅允许 .txt、.text、.md、.pdf、.xlsx、.xls，不做内容嗅探，不执行上传文件。, 同意所有限制校验必须发生在 parse_file 之前，包括扩展名、单文件大小、总大小、最大文件数和请求处理时间边界，超限请求不得进入解析流程。, 同意每次上传请求生成独立高熵 task_id 和 report_id，任务目录位于应用专属临时根目录下，目录权限尽量限制为 0700，上传落盘文件名由服务端生成，例如 input-001.txt，不信任客户端路径或原始文件名。, 同意原始文件名只用于生成 safe_display_name，必须取 basename、过滤控制字符、限制长度并用于页面展示和报告脱敏来源。, 同意 write_report 前构造新的 ParsedDocument 脱敏副本，source_path 统一为 upload/<safe-display-name>，title 使用 safe_display_name，sections 和 file_type 沿用 parse_file 结果，不修改 parse_file 返回对象。, 同意损坏 PDF、部分失败和全部解析失败均沿用 CLI 的 documents + errors 容错模型；只要 write_report 成功，就提供包含错误信息的 Markdown 报告下载。, 同意页面状态固定覆盖 success、partial_failure、failure、report_write_failure，并展示成功文件数、失败文件数、用户可理解错误摘要和下载链接；首页不得在线渲染 Markdown 正文。, 同意下载接口只能通过服务端生成的不可预测 task_id/report_id 定位报告，不允许 path、filename、绝对路径、原始文件名或任意服务器路径作为下载定位参数。, 同意下载定位必须依赖服务端 metadata.json 或等价元数据，校验 ID 字符集和路径归属，resolve 后确认报告位于对应任务目录内。, 同意默认上传文件和报告保留 24 小时，清理只作用于应用专属临时根目录下的过期任务目录，触发时机为服务启动和每次上传请求前，清理失败只记录脱敏日志，不影响当前请求。, 同意请求处理超时 60 秒在同步 Flask/WSGI 内作为应用层软超时边界表达；生产硬超时由部署层或运行说明承担，不能在业务方案中承诺应用内强杀解析线程。, 同意无登录认证前提下仅承诺高熵下载链接隔离和请求级隔离，不承诺用户级权限、历史报告归属、登录态访问控制或审计级权限能力。, 同意新增 Web 能力的验收门禁必须包括新增 Web 测试、安全负例测试、隔离测试、并发或模拟并发测试、报告脱敏测试和现有 CLI 回归测试。
+- 分歧意见：None
+- 识别风险：如果实现时为支持 Web 脱敏而修改 parsers.py 或 renderers.py 的公共行为，可能破坏既有 CLI 输出格式、退出码语义和现有单元测试。, 如果 Web 层直接把 parse_file 返回的 source_path 传给 write_report，下载报告会暴露服务器临时目录、工作区路径或内部部署路径。, 如果上传限制校验发生在保存后或 parse_file 后，超大文件、过多文件或慢解析文件仍可能消耗磁盘、CPU、内存或工作线程。, 如果下载接口接受客户端传入的路径、文件名、绝对路径、原始文件名或可预测报告名，会导致任意文件读取、跨任务下载或报告泄露。, 如果 task_id/report_id 熵不足、生命周期过长或校验不严格，下载链接可能被猜测、转发后长期访问，扩大信息泄露面。, 如果错误摘要、文件名或状态文本未做 HTML 转义，可能引入 XSS；如果错误信息未脱敏，可能泄露内部路径或异常细节。, 如果清理边界没有严格限定在应用专属临时根目录，存在误删非本应用文件风险；如果清理过早，则可能导致刚生成的下载链接失效。, 如果损坏 PDF、全部解析失败或部分失败时未生成错误报告，会偏离 CLI 容错模型和验收预期。, 如果 README 未说明新增依赖、安装方式、启动命令、默认地址、配置项、限制值、保留时间、清理策略和无认证边界，验收方无法稳定复现。, 如果测试只覆盖成功上传路径，将遗漏路径穿越、报告不存在、跨请求串读、报告脱敏、超限拦截和 write_report 失败等关键业务风险。, 如果产品描述误称具备用户级访问控制，会造成安全能力误导，因为本期范围明确不包含登录认证和用户级权限系统。, 如果同步 Flask 服务被用于生产部署但未配置部署层超时、进程隔离和反向代理限制，应用层 60 秒软超时不足以单独保证生产级资源隔离。
+- 后续建议：业务模块边界固定为：Web 首页与表单模块、上传校验模块、任务隔离与临时存储模块、解析编排模块、ParsedDocument 脱敏模块、报告生成模块、下载定位模块、过期清理模块、配置模块、交付说明模块和 Web 自动化测试模块。, 首页业务内容固定为文件选择控件、上传提交按钮、支持格式说明和处理结果展示区域；处理结果只展示状态、成功文件数、失败文件数、错误摘要和下载链接，不在线渲染 Markdown 报告正文。, 上传业务流程固定为：读取请求文件列表，校验数量、扩展名、单文件大小和总大小，生成 task_id，创建任务目录，以 input-序号+后缀保存文件，再逐个调用 parse_file。, 解析编排流程固定为 documents + errors：单文件解析成功则加入 documents，ParseError 或 OSError 等可预期错误转为用户可理解错误摘要并加入 errors，其他异常兜底为脱敏失败摘要。, 报告生成流程固定为：先将成功 documents 转换为脱敏 ParsedDocument 副本，再调用 write_report(report_path, sanitized_documents, errors)；默认报告扩展名为 .md，如提供 TXT 选项也必须走 write_report 的 .txt 分支。, 状态判定规则建议固定为：documents 非空且 errors 为空为 success；documents 非空且 errors 非空为 partial_failure；documents 为空且 errors 非空但 write_report 成功为 failure 且提供错误报告；write_report 失败为 report_write_failure 且不提供下载链接。, 下载业务流程固定为：校验 task_id/report_id 格式，读取服务端 metadata，确认 report_id 匹配，resolve 报告路径并验证位于 TEMP_ROOT/task_id 内，存在则返回附件下载，不存在或非法均返回 404 或等价用户可理解错误。, 配置默认值固定为 MAX_FILE_SIZE=10MB、MAX_TOTAL_SIZE=30MB、MAX_FILES=5、REQUEST_TIMEOUT_SECONDS=60、RETENTION_SECONDS=86400，所有值支持环境变量覆盖并在 README 中列明。, 清理策略固定为服务启动和每次上传前执行轻量过期清理；只删除应用专属临时根目录下 created_at 超过保留期的任务目录；清理失败记录脱敏日志但不阻断上传和下载。, 安全展示名生成建议作为 Web 层私有函数实现：仅取 pathlib.Path(filename).name，移除控制字符和路径分隔符，限制长度，空值回退为 file-序号+后缀；该名称不得反向用于定位服务器文件。, 错误摘要建议按业务分类输出，例如不支持的文件类型、文件过大、上传数量超过限制、PDF 解析失败、Excel 解析失败、报告写入失败、下载链接无效；页面和日志均不得暴露服务器绝对路径或堆栈。, README 必须新增 Web 使用说明：安装依赖、启动命令、默认访问地址、环境变量配置、支持格式、大小和数量限制、临时文件保留时间、下载链接安全边界、无认证限制和范围外能力。, 新增 tests/test_web.py，覆盖首页、合法 txt 上传、合法 xlsx 上传、可提取文本 PDF、损坏 PDF、不支持类型、下载成功、报告不存在、路径穿越防护、多次请求隔离、并发或模拟并发隔离、超大小、超数量和超限时 parse_file 未被调用。, 保留 tests/test_doc_generator.py 作为 CLI 回归测试，交付前必须运行 python -m py_compile doc_generator/*.py 和 python -m unittest discover -s tests。, 上一轮裁判提出的六类未统一问题，本轮业务侧建议全部定版：Flask 技术栈、127.0.0.1:8000 与环境变量配置、默认限制值、24 小时保留加启动和上传前清理、upload/<safe-display-name> 脱敏格式、60 秒应用软超时加部署层硬超时说明、无认证仅高熵 ID 隔离。, 在进入编码阶段前，应将上述定版项作为实现 Agent 的硬性约束，禁止新增范围外能力，包括 OCR、加密 PDF 解密、AI 摘要、PDF/Word 导出、在线 HTML 预览、上传进度条、历史报告列表、登录认证、病毒扫描、对象存储和异步任务队列。
 
---- /dev/null
-+++ b/doc_generator/__pycache__/models.cpython-313.pyc
-<binary file>
+### 专家 2：代码架构师
 
---- /dev/null
-+++ b/doc_generator/__pycache__/parsers.cpython-313.pyc
-<binary file>
+- 专家标识：E02-代码架构师
+- 负责事项：代码落点、模块拆分、接口设计、既有代码复用
+- 使用模型：gpt-5.3-codex
+- 专家打分：94
+- 是否通过：True
+- 最终结论：通过，意见可进入最终汇总
+- 他做了什么：本轮从代码架构视角将上一轮未统一项收敛为可执行落点：新增独立 Flask Web 入口，不改 CLI、不改 parsers/renderers 公共行为；通过 doc_generator.web.create_app(config=None) 提供应用工厂和测试入口；上传、校验、任务隔离、报告生成、下载、清理均限定在 Web 层；parse_file 仅接收服务端生成的受控临时文件路径；write_report 仅接收脱敏后的 ParsedDocument 副本和脱敏错误摘要。默认技术栈、配置、限制、清理、脱敏格式和无认证边界均在本方案中固定，编码 Agent 可按此落地。
+- 一致意见：同意新增独立 Web 能力，但必须保持现有 CLI 入口 doc_generator/__main__.py、doc_generator/cli.py、parse_file 行为、write_report 行为、退出码语义和既有测试不变。, 同意采用 Flask 作为本期最小 Web 技术栈，新增依赖 Flask>=3.0,<4.0，应用入口固定为 doc_generator/web.py 中的 create_app(config=None)。, 同意默认监听 127.0.0.1:8000，启动命令建议为 python -m doc_generator.web，配置通过环境变量覆盖，并允许 create_app(config) 在测试中注入配置。, 同意默认限制固定为单文件 10MB、单次总量 30MB、最多 5 个文件、请求处理软超时 60 秒；扩展名、数量、大小必须在 parse_file 前完成校验。, 同意上传扩展名白名单直接来自 doc_generator.parsers.SUPPORTED_EXTENSIONS，避免 Web 层维护重复格式列表。, 同意每次上传请求生成高熵 task_id，每个报告生成高熵 report_id，上传文件和报告保存在应用专属临时根目录下的独立任务目录。, 同意服务端生成落盘文件名，格式建议为 input-001<suffix>、input-002<suffix>，不得信任客户端路径或原始文件名。, 同意 source_path 脱敏格式统一固定为 upload/<safe-display-name>，title 使用 safe_display_name，不修改 parse_file 返回对象，而是构造 ParsedDocument 脱敏副本再传给 write_report。, 同意损坏 PDF、部分失败、全部失败都沿用 documents + errors 汇总模型；只要 write_report 成功，就提供包含错误信息的 Markdown 下载报告。, 同意下载接口固定为 /download/<task_id>/<report_id>，只能基于服务端 metadata.json 定位报告，不接受 path、filename、绝对路径或任意服务器路径参数。, 同意默认保留上传文件和报告 24 小时，清理触发点固定为服务启动时和每次上传请求前；清理范围只限应用专属临时根目录下的过期任务目录。, 同意无登录认证场景只能声明高熵 ID 级和请求级隔离，不能承诺用户级权限控制。, 同意首页只展示上传入口、支持格式、状态、成功/失败计数、错误摘要和下载链接，不在线渲染 Markdown 报告正文。, 同意补充 tests/test_web.py，并保留 tests/test_doc_generator.py 作为 CLI 回归测试。
+- 分歧意见：None
+- 识别风险：Flask 开发服务器不等同生产 WSGI 服务；本方案只能提供应用代码和本地启动方式，生产硬超时、进程管理和反向代理限制应由部署层承担。, 同步 Flask 请求中的 60 秒处理超时只能作为软超时边界；如果 parse_file 内部 PDF/Excel 解析阻塞，纯应用层无法可靠中断底层库调用。, 如果 Web 层直接把 parse_file 返回的 ParsedDocument 传给 write_report，报告会暴露服务端临时路径，因此必须强制走脱敏副本。, 如果为脱敏而修改 parsers.py 或 renderers.py，会破坏 CLI 报告格式和既有测试，必须避免。, 如果下载接口绕过 metadata.json 或接受客户端路径参数，会引入任意文件读取、路径穿越和跨任务下载风险。, 如果限制校验发生在 parse_file 之后，大文件、大批量文件或不支持类型仍会消耗 CPU、内存、磁盘或工作线程。, 如果错误摘要直接展示底层异常字符串，可能泄露临时目录、工作区路径或内部部署路径；Web 层需要脱敏后再进入页面和报告。, 如果页面展示文件名、错误信息或状态文本未 HTML 转义，可能引入 XSS。, 如果 task_id/report_id 熵不足或保留期过长，下载链接被猜测、转发或长期访问的泄露面会扩大。, 如果清理逻辑未限制在应用专属临时根目录，可能误删非本应用文件；如果清理过早，可能导致刚生成的下载链接失效。, 如果 README 不补充依赖、启动、配置、限制、保留时间和无认证边界，验收方无法稳定复现 Web 能力。, 如果测试只覆盖成功上传，无法证明路径穿越防护、隔离、脱敏、超限拦截和异常容错满足验收。
+- 后续建议：新增 doc_generator/web.py，作为唯一 Web 入口，包含 create_app(config=None)、配置加载、路由注册和 __main__ 启动逻辑；不要修改 doc_generator/__main__.py，避免影响 CLI。, 在 requirements.txt 新增 Flask>=3.0,<4.0，保留 pypdf、openpyxl、xlrd 既有依赖。, create_app(config=None) 默认配置为 HOST=127.0.0.1、PORT=8000、TEMP_ROOT=<system-temp>/doc-generator-web、MAX_FILE_SIZE=10485760、MAX_TOTAL_SIZE=31457280、MAX_FILES=5、REQUEST_TIMEOUT_SECONDS=60、RETENTION_SECONDS=86400，并允许环境变量和测试 config 覆盖。, Web 模块内部建议拆分小函数：load_config、cleanup_expired_tasks、safe_display_name、validate_uploads、create_task_dir、save_uploads、parse_uploads、sanitize_document、sanitize_error、write_task_report、load_report_metadata、resolve_report_path。, 首页路由 GET / 返回最小 HTML 表单，包含 multiple file input、提交按钮、支持格式说明和处理结果区域占位；HTML 由 Flask render_template_string 或模块内常量生成即可，不必引入 templates 目录。, 上传路由 POST /upload 先执行 cleanup_expired_tasks，再校验文件数量、扩展名、单文件大小、总大小；任一限制失败时直接返回用户可理解错误页面，不调用 parse_file。, 上传保存时为每个请求创建 task_id=secrets.token_urlsafe(32) 的任务目录，目录权限尽量 chmod 0700；文件名由服务端按 input-001<suffix> 生成，原始文件名仅用于 safe_display_name。, safe_display_name 规则建议为 pathlib.PurePath(filename).name，去除控制字符，将路径分隔符和不可见字符替换为 _，限制长度，例如 120 字符；空名回退为 file-001<suffix>。, parse_uploads 对每个已保存文件调用 doc_generator.parsers.parse_file；捕获 ParseError、OSError 和 Exception，转为脱敏错误摘要，继续处理其他文件。, sanitize_document 必须创建新的 ParsedDocument(source_path='upload/<safe-display-name>', title=safe_display_name, file_type=parsed.file_type, sections=parsed.sections)，不得修改 parsers.py 或 renderers.py。, 错误信息进入页面和报告前应做路径脱敏：移除 TEMP_ROOT、任务目录、工作区绝对路径和上传落盘文件名，只保留 safe_display_name、错误类型和用户可理解摘要。, 报告默认生成 Markdown，文件名建议为 report-<report_id>.md；若后续提供 TXT 选项，也只通过 write_report 的 .txt 分支实现，不新增渲染逻辑。, write_report 调用失败时状态为 report_write_failure，页面展示明确失败，不提供下载链接，不暴露堆栈、绝对路径或临时目录。, 状态模型固定为 success、partial_failure、failure、report_write_failure；页面展示 success_count、failure_count、错误摘要和下载链接。, 任务目录内保存 metadata.json，字段包括 task_id、report_id、report_filename、created_at、status、success_count、failure_count、display_names；下载时只读 metadata.json 定位报告。, 下载路由 GET /download/<task_id>/<report_id> 校验 ID 仅包含 URL-safe token 字符，加载对应任务 metadata.json，匹配 report_id，resolve 报告路径并确认位于 task_dir 下，否则返回 404。, 下载响应使用 send_file，download_name 固定为 generated_document.md 或 report.md，不使用用户原始文件名作为服务器路径。, cleanup_expired_tasks 只遍历 TEMP_ROOT 的一级任务目录，只删除 created_at 早于 RETENTION_SECONDS 的目录；清理失败记录脱敏日志，不影响当前上传请求。, README 增加 Web 使用章节：安装依赖、启动命令 python -m doc_generator.web、默认地址 http://127.0.0.1:8000、环境变量配置、限制值、24 小时保留、清理策略、无认证边界和范围外能力。, 新增 tests/test_web.py，使用 create_app({'TESTING': True, 'TEMP_ROOT': temp_dir, ...}) 和 Flask test_client，不启动真实服务器。, Web 测试必须覆盖首页、合法 txt、合法 xlsx、可提取文本 PDF、损坏 PDF、不支持类型、下载成功、报告不存在、路径穿越、多次请求隔离、模拟并发隔离、超单文件大小、超总大小、超数量和超限时 parse_file 未被调用。, 脱敏测试必须读取下载报告并断言不包含 TEMP_ROOT、任务目录、工作区路径、绝对路径、input-001 等内部落盘标识，只包含 upload/<safe-display-name>。, CLI 回归测试继续运行 tests/test_doc_generator.py；交付前必须执行 python -m py_compile doc_generator/*.py 和 python -m unittest discover -s tests。, 对上一轮裁判问题的逐条回应：Web 技术栈固定为 Flask；默认 host/port 固定为 127.0.0.1:8000；配置来源固定为环境变量加 create_app(config)；启动命令固定为 python -m doc_generator.web；source_path 脱敏格式固定为 upload/<safe-display-name>；清理策略固定为启动时和每次上传前清理过期任务；60 秒明确为应用软超时，生产硬超时交由部署层；无认证安全边界明确为高熵 ID 级隔离而非用户级权限。
 
---- /dev/null
-+++ b/doc_generator/__pycache__/renderers.cpython-313.pyc
-<binary file>
+### 专家 3：质量架构师
 
---- /dev/null
-+++ b/doc_generator/cli.py
-from __future__ import annotations
+- 专家标识：E03-质量架构师
+- 负责事项：测试策略、风险控制、可观测性、交付证据
+- 使用模型：claude-opus-4-7-thinking-xhigh
+- 专家打分：94
+- 是否通过：True
+- 最终结论：通过，意见可进入最终汇总
+- 他做了什么：本轮质量视角接受并固化上一轮代码架构师的收敛方案：采用 Flask 作为最小 Web 技术栈，新增独立 Web 入口且不影响 CLI；默认监听 127.0.0.1:8000；配置通过环境变量覆盖；上传限制默认为单文件 10MB、单次总量 30MB、最多 5 个文件、请求处理软超时 60 秒；上传文件和报告默认保留 24 小时；服务启动和每次上传前执行受控临时根目录内的过期清理；source_path 脱敏格式统一为 upload/<safe-display-name>；无登录认证前提下仅承诺高熵 ID 级和请求级隔离，不承诺用户级权限控制；同步 Flask/WSGI 中的 60 秒为应用层软超时，生产硬超时交由部署层或网关配置。本轮已逐条回应上一轮终极裁判指出的问题，并将其转化为测试门禁、风险控制、可观测性字段和交付证据要求，因此质量视角同意进入实现阶段。
+- 一致意见：同意采用 Flask 作为本期 Web 技术栈，并在 requirements.txt 中新增 Flask>=3.0,<4.0。, 同意新增 doc_generator/web.py，提供 create_app(config=None) 作为 Web 应用工厂，避免导入即启动服务，并保持 doc_generator/__main__.py、cli.py、parse_file、write_report 的既有行为不变。, 同意默认启动地址固定为 127.0.0.1:8000，并通过环境变量覆盖 HOST、PORT、TEMP_ROOT、MAX_FILE_SIZE、MAX_TOTAL_SIZE、MAX_FILES、REQUEST_TIMEOUT_SECONDS、RETENTION_SECONDS。, 同意默认限制值固定为单文件 10MB、单次总量 30MB、最多 5 个文件、请求处理软超时 60 秒，且扩展名、数量、大小校验必须在 parse_file 前完成。, 同意上传文件和报告默认保留 24 小时，清理触发策略为服务启动时和每次上传请求前执行轻量过期清理，清理范围仅限应用专属临时根目录下的过期任务目录。, 同意每次请求使用高熵 task_id，报告使用高熵 report_id，上传文件服务端统一命名为 input-001<suffix>、input-002<suffix>，不得信任客户端路径或文件名。, 同意 source_path 脱敏格式统一为 upload/<safe-display-name>，并通过构造 ParsedDocument 脱敏副本实现，不修改 parsers.py 或 renderers.py 的公共行为。, 同意下载接口采用 /download/<task_id>/<report_id> 或等价不可预测 ID 定位报告，并且只依据服务端 metadata.json 解析报告路径。, 同意无认证边界明确写入 README：本期仅提供高熵链接隔离和请求级隔离，不提供用户级权限、历史报告列表、登录认证或访问审计。, 同意 60 秒请求处理超时在应用内作为软超时控制和用户提示边界，生产硬超时由部署层、反向代理或 WSGI 服务配置承担，并在交付说明中明确。, 同意损坏 PDF、部分失败、全部解析失败均沿用 documents + errors 模型；只要 write_report 成功，就提供包含错误信息的 Markdown 报告下载。, 同意首页不得在线渲染 Markdown 报告正文，只展示状态、成功数、失败数、错误摘要和下载链接。, 同意新增 Web 自动化测试，并保留现有 CLI 回归测试作为交付硬门禁。
+- 分歧意见：None
+- 识别风险：如果实现时绕过 Flask 应用工厂而在导入阶段启动服务，会导致自动化测试、配置注入和 CLI 回归隔离困难。, 如果扩展名、数量、单文件大小和总大小校验没有在 parse_file 前完成，超限请求仍可能消耗 CPU、内存、磁盘或工作线程。, 如果下载接口接受 path、filename、原始文件名、绝对路径或客户端传入路径，会引入任意文件读取和跨任务下载风险。, 如果 task_id 或 report_id 熵不足、可预测或保留期过长，会增加报告链接被猜测、转发后长期访问的泄露面。, 如果直接将 parse_file 返回的 ParsedDocument 传给 write_report，会在报告中暴露服务器临时目录、工作区路径或部署路径。, 如果为 Web 脱敏而修改 parsers.py 或 renderers.py，会破坏 CLI 报告格式、退出码语义和现有测试预期。, 如果错误摘要、文件名、状态文本未做 HTML 转义，可能引入 XSS。, 如果异常处理直接向页面返回异常对象、堆栈或 OSError 原文，可能暴露内部路径、临时目录和部署细节。, 如果清理逻辑没有严格限制在应用专属临时根目录，存在误删非本应用文件的风险。, 如果清理过早或未按任务创建时间判断，可能导致刚生成的下载链接失效。, 如果并发上传测试缺失，无法证明不同 task_id/report_id 的报告不会覆盖、串读或错下。, 如果损坏 PDF、全部失败、部分失败和 write_report 失败缺少测试，Web 容错行为可能偏离 CLI 的 documents + errors 模型。, 如果 README 未明确新增依赖、安装命令、启动命令、配置项、限制值、保留策略和无认证边界，验收方无法稳定复现交付结果。, 如果应用日志记录原始文件内容、完整服务器路径、上传文件绝对路径或完整异常堆栈，会扩大敏感信息暴露面。, 如果将 60 秒软超时误描述为生产硬超时，会造成运行保障能力误导。
+- 后续建议：实现测试基座时统一使用 Flask test_client，并要求 create_app(config=None) 支持注入 TEMP_ROOT、MAX_FILE_SIZE、MAX_TOTAL_SIZE、MAX_FILES、REQUEST_TIMEOUT_SECONDS、RETENTION_SECONDS，避免测试依赖真实端口。, 新增 tests/test_web.py，覆盖首页是否包含文件选择控件、上传按钮、支持格式说明和处理结果区域，并断言首页不包含报告正文。, 成功路径测试必须覆盖合法 .txt、.xlsx、可提取文本 .pdf，断言页面状态、success_count、failure_count、下载链接和下载报告关键内容。, 容错路径测试必须覆盖损坏 PDF、部分失败、全部失败；只要 write_report 成功，页面必须提供 Markdown 错误报告下载。, write_report 失败测试必须通过 mock 或受控异常触发，断言页面展示明确失败且不暴露服务器路径、临时目录、堆栈或内部异常细节。, 不支持类型测试必须覆盖 .bin、空扩展名、伪装扩展名，断言后端不做内容嗅探、不执行文件、不调用 parse_file，并给出用户可理解错误。, 限制测试必须覆盖超过单文件大小、超过总大小、超过文件数量，并使用 mock 或 spy 证明校验失败时不会调用 parse_file。, 下载安全测试必须覆盖 ../、URL 编码路径穿越、绝对路径、伪造 task_id、伪造 report_id、原始文件名参数、任意服务器路径参数和不存在报告，期望返回 404 或等价用户可理解错误。, 隔离测试必须覆盖连续两次上传和至少 2 个并发或模拟并发请求，断言下载链接不同、报告内容对应各自输入、互不覆盖、互不串读。, 脱敏测试必须读取下载报告，断言不包含 tempfile 根目录、应用 TEMP_ROOT、当前工作区路径、服务器绝对路径、任务目录绝对路径和内部部署路径，只允许出现 upload/<safe-display-name>。, HTML 转义测试必须上传包含特殊字符的原始文件名，例如 <script>alert(1)</script>.txt，断言页面展示被转义内容且报告 source_path 仍为安全脱敏标识。, 异常兜底测试必须覆盖 ParseError、ReportWriteError、OSError 和未预期 Exception，要求服务不崩溃、页面不泄露堆栈、日志字段脱敏。, 清理测试必须覆盖过期任务目录被删除、未过期任务目录不删除、非应用临时根目录不触碰、清理失败不影响当前上传请求。, 可观测性建议使用结构化日志字段 task_id、report_id、status、success_count、failure_count、input_count、total_size、duration_ms、error_type、cleanup_deleted_count，禁止记录原始文件内容、完整服务器绝对路径和完整异常堆栈。, 交付证据必须包含变更文件列表、依赖变更、安装命令、启动命令、默认监听地址、环境变量配置表、默认限制值、临时文件保留策略、清理策略、无认证安全边界、范围外能力说明。, 交付前必须运行并记录 python -m py_compile doc_generator/*.py 和 python -m unittest discover -s tests，且现有 CLI 测试和新增 Web 测试全部通过。, README 必须新增 Web 使用章节，明确 python -m pip install -r requirements.txt、启动命令、默认 127.0.0.1:8000、配置方式、下载链接生命周期和生产硬超时需由部署层配置。, 最终质量门禁设置为：CLI 回归全绿、Web 功能测试全绿、安全负例全绿、隔离并发测试全绿、脱敏断言全绿、限制前置断言全绿、交付说明可复现。
 
-import argparse
-import sys
-from collections.abc import Sequence
-
-from .models import ParseError, ReportWriteError
-from .parsers import parse_file
-from .renderers import write_report
-
-
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="doc_generator",
-        description="解析文本、PDF、Excel 文件并生成 Markdown 或 TXT 说明文档。",
-    )
-    parser.add_argument(
-        "inputs",
-        nargs="+",
-        help="待解析的输入文件路径，支持 .txt/.text/.md/.pdf/.xlsx/.xls。",
-    )
-    parser.add_argument(
-        "-o",
-        "--output",
-        default="generated_document.md",
-        help="输出说明文档路径，扩展名为 .txt 时生成纯文本，否则生成 Markdown。",
-    )
-    return parser
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(argv)
-
-    documents = []
-    errors = []
-
-    for input_path in args.inputs:
-        try:
-            documents.append(parse_file(input_path))
-        except ParseError as exc:
-            message = str(exc)
-            errors.append(message)
-            print(f"解析失败: {message}", file=sys.stderr)
-
-    try:
-        write_report(args.output, documents, errors)
-    except ReportWriteError as exc:
-        print(f"输出失败: {exc}", file=sys.stderr)
-        return 2
-
-    if errors:
-        print(f"已生成说明文档（包含错误信息）: {args.output}", file=sys.stderr)
-        return 1
-
-    print(f"已生成说明文档: {args.output}")
-    return 0
 
 
 --- /dev/null
-+++ b/doc_generator/models.py
-from __future__ import annotations
++++ b/AI28_DELIVERY_NOTES.md
+# AI28 Delivery Notes
 
-from dataclasses import dataclass, field
-
-
-class DocumentToolError(Exception):
-    """Base error for predictable document tool failures."""
-
-
-class ParseError(DocumentToolError):
-    """Raised when an input file cannot be parsed."""
-
-
-class ReportWriteError(DocumentToolError):
-    """Raised when the output report cannot be written."""
-
-
-@dataclass(frozen=True)
-class ParsedSection:
-    name: str
-    kind: str = "text"
-    text: str = ""
-    rows: list[list[str]] = field(default_factory=list)
-
-
-@dataclass(frozen=True)
-class ParsedDocument:
-    source_path: str
-    file_type: str
-    title: str
-    sections: list[ParsedSection]
+- Implemented by AI28 Auto Coding.
+- Repository workspace was modified through the production Git workspace path.
 
 
 --- /dev/null
-+++ b/doc_generator/parsers.py
-from __future__ import annotations
++++ b/AI28_REQUIREMENT_INTERPRETATION.md
+# AI28 Requirement Interpretation
+
+需求解读文档：本需求要求在现有 Python 文件解析说明文档生成器基础上新增最小可用 Web 页面入口，使用户无需命令行即可通过浏览器上传文件，复用既有解析能力生成报告，并通过安全下载链接将报告下载到本地。业务目标是降低 CLI 使用门槛，同时保持现有解析、渲染、错误容错和测试行为稳定。功能范围包括：首页文件选择控件、上传提交入口、支持格式说明、处理状态展示、上传文件接收与安全落盘、复用 doc_generator.parsers.parse_file 解析、复用 doc_generator.renderers.write_report 生成报告、解析失败或部分失败提示、下载链接生成与报告下载。支持类型限定为现有 parser 支持的 .txt、.text、.md、.pdf、.xlsx、.xls。报告默认 Markdown；如额外支持 TXT，也必须走 write_report 的既有 TXT 分支。原有代码解读：master 当前是纯 CLI 项目，没有 Web 服务入口、上传处理、下载接口、请求隔离、临时目录清理、Web 自动化测试或 Web 交付说明。doc_generator/parsers.py:13 定义 SUPPORTED_EXTENSIONS，doc_generator/parsers.py:16 的 parse_file 按扩展名分发文本、PDF、Excel 解析。doc_generator/renderers.py:9 的 write_report 根据输出扩展名生成 Markdown 或 TXT。doc_generator/cli.py:27 采用 documents + errors 容错模型：解析失败继续处理其他文件，并生成包含错误信息的报告。doc_generator/renderers.py:40 附近会把 ParsedDocument.source_path 写入报告，因此 Web 层不能直接把服务器临时路径暴露到报告中，必须在调用 write_report 前构造脱敏 ParsedDocument。实现边界：新增 Web 能力应作为独立入口和编排层实现，不应改变 doc_generator.cli、doc_generator.__main__、parse_file、write_report 的既有公共语义。Web 层应在上传前校验扩展名白名单、大小、总量、数量和请求限制；保存到应用专属受控临时目录；每次请求创建高熵 task_id 或隔离目录；上传落盘名使用服务端生成的随机安全文件名并保留合法后缀；原始文件名只作为展示元数据且需转义。报告文件应位于任务隔离目录或其 report 子目录，下载接口只接受服务端生成的不可预测 report_id 或 task_id/report_id，由服务端映射报告路径，不能接受 path、filename、绝对路径、../ 或 URL 编码路径穿越。页面只展示处理状态、成功和失败数量、用户可理解错误和下载链接，不在线渲染报告正文。风险解读：若直接使用原始文件名落盘，会产生路径穿越、覆盖和跨请求串写风险；若下载接口接受路径或可预测文件名，会产生任意文件读取和报告串读风险；若直接传递 parse_file 返回的 ParsedDocument，会在报告中泄露服务器绝对路径；若修改 parser 或 renderer 公共行为，可能破坏 CLI 回归；若缺少大小、数量、超时和清理策略，可能导致资源耗尽或用户文件长期残留；若错误信息和文件名未转义，页面状态区仍可能引入 XSS；若无登录认证却承诺用户级隔离，会高估本期安全能力。验收标准解读：必须验证首页可访问并展示上传入口、提交按钮和支持格式说明；合法 txt、xlsx、可提取文本 PDF 上传后可下载报告且内容符合既有报告结构；损坏 PDF 不导致服务崩溃，页面提示可理解错误，并在 write_report 成功时提供包含错误信息的 Markdown 报告；不支持扩展名必须在 Web 层拒绝且不得尝试解析；连续两次和至少 2 个并发或模拟并发上传不得覆盖、串读或下载错报告；下载接口必须防 ../、绝对路径、URL 编码路径穿越、伪造 report_id 和任意服务器文件读取；报告内容不得包含服务器临时目录、绝对路径或内部部署路径；超大小、超数量和解析异常时页面提示明确且服务保持可用；现有 CLI 测试必须继续通过；新增 Web 测试必须覆盖上传成功、下载成功、不支持类型、损坏 PDF、路径穿越防护、报告不存在和多请求隔离。当前结论：专家对需求主线和实现边界高度一致，但 Web 技术栈、默认运行参数、限制值、清理策略、错误报告强制生成口径、source_path 脱敏格式、并发验收基线等仍未由需求方正式固化；且所有专家均 approved=false，因此本轮不允许进入架构方案阶段，除非终极裁判或需求方将这些待定项明确为架构阶段可定稿的约束。
+
+## Score
+
+- Consensus score: 90
+- Approved: True
+- Iterations: 3
+
+## Final Reasoning
+
+本轮三个专家对业务目标、复用边界、安全风险、测试范围和 CLI 不回归要求高度一致，共识分较高；但所有专家均未批准，且存在多项进入架构方案前应固化的关键约束，包括 Web 技术栈、运行参数、上传限制、清理策略、错误报告策略、路径脱敏格式和并发验收基线。根据硬性规则，任一专家 approved=false 时最终 approved 必须为 false。因此本轮不允许进入架构方案阶段；建议需求方或终极裁判先确认上述待定项，或明确授权架构阶段对这些约束作出最终决策。 已达到最大解读轮次 3，由终极需求评审专家给出最终解读方案并继续下一环。
+
+## Disagreements
+
+- 所有专家均 approved=false；按硬性规则，任一专家未通过时最终 approved 必须为 false。
+- Web 技术栈仍未由需求方、服务知识库或 master 代码正式固化；只能作为后续架构决策或交付说明待定项。
+- 新增依赖、安装方式、启动命令、默认 host、port 和运行方式尚无统一批准口径。
+- 单文件大小、单次上传总大小、最大文件数量、请求超时、保留时间和清理周期仍未被需求方确认；当前只有保守默认建议。
+- 损坏 PDF 或全部解析失败时是否强制生成可下载错误报告仍需最终确认；专家建议强制生成，但尚未成为正式口径。
+- source_path 脱敏策略未最终统一；可选方案包括原始展示名、安全展示名或 upload/<safe-display-name>。
+- 无登录认证前提下只能承诺请求级或高熵报告 ID 级隔离，不能承诺用户级权限控制。
+- 并发隔离验收强度尚未正式量化；专家建议至少覆盖连续两次上传和 2 个并发或模拟并发请求。
+- 临时目录权限、清理触发时机、清理失败日志策略和下载链接过期提示尚未完全固化。
+
+## Expert Review Rounds
+
+### 专家 1：需求内容解读专家
+
+- 专家标识：E01-需求内容解读专家
+- 负责事项：业务目标、功能边界、用户价值和需求完整性
+- 使用模型：gpt-5.5
+- 专家打分：90
+- 是否通过：False
+- 最终结论：未通过，需要继续沟通或补充解读
+- 他做了什么：本需求的真实业务目标是在现有命令行 Python 文件解析说明文档生成器基础上增加最小可用 Web 入口，使非命令行用户能够通过浏览器上传已支持类型文件，复用现有 parse_file 解析能力和 write_report 渲染能力生成 Markdown 报告，并通过安全下载链接取回报告。用户价值明确：降低 CLI 使用门槛，同时保持现有解析质量、错误容错语义和 CLI 回归稳定。结合 master 代码，当前系统只有 CLI、parsers、renderers、models 和单元测试；parse_file 已支持 .txt/.text/.md/.pdf/.xlsx/.xls，write_report 已支持 Markdown 和 TXT，并会把 ParsedDocument.source_path 写入报告，因此 Web 层必须新增上传、隔离、脱敏、报告生成、下载和测试编排，不能直接暴露临时文件真实路径，也不能修改 CLI 公共行为。上一轮终极裁判指出的问题本轮逐项修正为：Web 技术栈不是业务目标本身，但因交付说明要求明确依赖、启动命令、监听地址和端口，仍需在后续架构方案中固化；大小、数量、超时、保留时间和清理周期仍无需求方数值，本轮只能建议保守默认值，不能视为已正式确认；损坏 PDF 或全部解析失败时，从 CLI 既有行为和验收表述看，应生成包含错误信息的 Markdown 报告并提供下载，但该口径仍需终局确认；source_path 脱敏应在 Web 编排层完成，不能改 parse_file 或 write_report 既有语义；无登录认证时只能承诺高熵 ID 和请求级隔离，不能承诺用户级权限；并发验收建议至少覆盖连续两次和 2 个并发请求；清理策略和临时目录权限必须作为交付约束补齐。需求范围总体清晰，但仍存在若干业务约束未最终固化，因此本专家视角暂不批准进入无歧义实现阶段。
+- 一致意见：同意本期核心目标是新增 Web 上传与下载入口，而不是重做解析器或报告渲染器。, 同意必须复用 doc_generator.parsers.parse_file 和 doc_generator.renderers.write_report，避免复制解析或渲染逻辑。, 同意支持文件类型应与 master 中 SUPPORTED_EXTENSIONS 保持一致：.txt、.text、.md、.pdf、.xlsx、.xls。, 同意报告默认限定为 Markdown；如提供 TXT，也只能复用 write_report 的现有 TXT 分支。, 同意 Web 新能力不得破坏现有 CLI 使用方式、退出码语义和现有测试行为。, 同意上传文件必须进入受控临时目录，并使用服务端生成的安全文件名或隔离目录，不能信任用户提交的路径或文件名。, 同意下载接口不能接受任意 path、filename、绝对路径或 ../ 参数，应基于服务端生成的不可预测标识定位报告。, 同意报告内容不得暴露服务器临时目录、绝对路径或内部部署路径。, 同意解析部分失败时应沿用 CLI 容错价值：成功内容继续进入报告，失败信息也进入报告，页面提示部分失败。, 同意本期不做在线 HTML 预览、OCR、加密 PDF 解密、AI 摘要、登录认证、病毒扫描、对象存储和异步任务队列。
+- 分歧意见：Web 技术栈仍未由需求方正式固化；从业务视角可以不指定 Flask、FastAPI 或标准库方案，但交付说明必须明确最终选择，因此该点仍是后续方案待定项。, 新增依赖、安装方式、启动命令、监听地址、端口和运行方式尚无需求方默认值；只能由实现方案补齐，不能声称需求已明确。, 单文件大小、单次上传总大小、最大文件数量、请求超时、保留时间和清理周期仍未确认；本轮只能建议保守默认值，不能视为已批准业务规则。, 损坏 PDF 或全部解析失败时是否必须始终生成可下载错误报告仍有验收口径不完全确定；本专家建议强制生成，只在 write_report 失败时不提供下载。, source_path 脱敏策略尚未被需求方显式确认；本专家建议 Web 层构造脱敏 ParsedDocument，将 source_path 替换为原始展示名或 upload/<safe-display-name>。, 无登录认证前提下无法提供用户级访问控制，只能提供请求级隔离和高熵报告 ID 隔离；如果业务需要用户级权限，范围必须调整。, 并发隔离验收强度尚未量化；本专家建议至少覆盖连续两次上传和 2 个并发上传请求。, 临时目录权限、清理触发时机、清理失败是否记录日志以及下载链接过期后的用户提示仍需固化。
+- 识别风险：如果直接使用上传原始文件名落盘，可能产生路径穿越、覆盖已有文件、特殊字符绕过和跨请求串写风险。, 如果下载接口接受 path、filename 或可预测报告名，可能导致任意文件读取、跨任务下载和报告串读。, 如果直接把 parse_file 返回的 ParsedDocument 传给 write_report，报告会包含服务器临时绝对路径，违反验收标准。, 如果为 Web 脱敏修改 parsers 或 renderers 的公共行为，可能破坏现有 CLI 报告格式和测试预期。, 如果缺少文件大小、总量、数量和请求超时限制，PDF、Excel 或批量上传可能造成 CPU、内存或磁盘资源耗尽。, 如果全部解析失败时不生成错误报告，可能偏离 README 中 CLI 已有的错误报告语义和损坏 PDF 验收预期。, 如果清理策略缺失，上传原文件和生成报告会长期残留并消耗磁盘，也会增加敏感内容暴露面。, 如果清理过早，用户刚获得下载链接后可能频繁遇到报告不存在，损害核心下载体验。, 如果首页展示原始文件名或错误信息时未转义，即使不在线渲染报告，也可能引入 XSS 风险。, 如果新增依赖和启动方式未进入交付说明，验收人员无法稳定启动 Web 服务。, 如果只测连续上传而不测并发隔离，仍可能遗漏报告覆盖、串读或下载错文件问题。, 如果不支持类型文件进入 parse_file 或被按内容猜测解析，将违反扩展名白名单和安全边界。
+- 后续建议：需求方或终极裁判应在进入实现前确认 Web 技术栈；如业务无偏好，允许实现方选择轻量框架，并在交付说明中固化。, 建议默认运行参数固化为可配置项：host 127.0.0.1、port 8000、单文件 10MB、单次总量 30MB、最多 5 个文件、请求处理超时 60 秒、上传和报告保留 24 小时。, 建议临时目录策略固化为应用专属临时根目录，每个请求创建高熵 task_id 隔离目录，目录权限尽量限制为 0700。, 建议上传文件落盘名由服务端生成 uuid 或 secrets token，并保留合法后缀；原始文件名仅作为展示元数据且必须转义。, 建议下载接口只接受不可预测 report_id，由服务端映射到报告文件；拒绝路径、文件名、绝对路径、../ 和 URL 编码路径穿越。, 建议 Web 层在调用 write_report 前构造脱敏 ParsedDocument，source_path 使用原始展示文件名或 upload/<safe-display-name>，sections、file_type、title 保持解析结果。, 建议明确损坏 PDF、部分失败和全部失败口径：页面展示失败或部分失败；只要 write_report 成功，就提供包含错误信息的 Markdown 报告下载。, 建议不修改 doc_generator.cli、doc_generator.parsers.parse_file 和 doc_generator.renderers.write_report 的既有语义，通过新增 Web 编排模块实现能力。, 建议首页只展示上传控件、支持格式、处理状态、成功失败数量、用户可理解错误和下载链接，不在线渲染报告正文。, 建议清理策略为服务启动时和每次新请求前执行过期清理；清理失败不得导致服务崩溃，也不得向页面暴露内部路径。, 建议新增自动化测试覆盖首页、合法 txt 上传、合法 xlsx 上传、可提取文本 PDF、损坏 PDF、不支持扩展名、下载成功、报告不存在、路径穿越防护、连续两次上传隔离、至少 2 个并发上传隔离、超大小或超数量限制。, 建议交付说明明确新增依赖、安装命令、启动命令、监听地址、端口、默认限制、保留时间、清理策略、CLI 用法保持不变和范围外能力。
+
+### 专家 2：原有代码解读专家
+
+- 专家标识：E02-原有代码解读专家
+- 负责事项：master 原有代码、已有能力、复用点、冲突点和影响范围
+- 使用模型：claude-opus-4-7-thinking-xhigh
+- 专家打分：91
+- 是否通过：False
+- 最终结论：未通过，需要继续沟通或补充解读
+- 他做了什么：基于 master 快照，现有项目是纯 Python 命令行文件解析说明文档生成器，核心能力已具备：doc_generator.parsers.parse_file 在 doc_generator/parsers.py:16 统一按扩展名分发解析，SUPPORTED_EXTENSIONS 在 doc_generator/parsers.py:13 已覆盖 .txt/.text/.md/.pdf/.xlsx/.xls；doc_generator.renderers.write_report 在 doc_generator/renderers.py:9 根据输出扩展名复用 Markdown/TXT 渲染；CLI 在 doc_generator/cli.py:27 采用 documents + errors 的容错模型，解析失败继续生成包含错误信息的报告。新增 Web 能力应作为新增入口和编排层实现，不应修改 cli.py、parsers.py、renderers.py 的公共语义。上一轮裁判指出的问题在本轮逐项修正如下：1）Web 技术栈 master 与服务知识库均未指定，仍只能识别为架构决策点，不能从原有代码推导；2）新增依赖、启动命令、监听地址、端口和运行方式原代码没有，必须由后续方案固化并交付说明；3）大小、数量、超时、保留时间、清理周期均非既有能力，只能采用保守默认配置；4）损坏 PDF 或全部失败时，原 CLI 语义支持继续写错误报告，因此 Web 层建议强制生成 Markdown 错误报告，除非 write_report 本身失败；5）source_path 脱敏是 Web 层新增兼容适配点，因为 render_markdown 在 doc_generator/renderers.py:40 会输出 document.source_path，直接传临时路径会违反验收；6）无登录认证时只能提供高熵 report_id/task_id 请求级隔离，不能承诺用户级权限；7）并发隔离原测试没有覆盖，建议至少补连续两次和 2 个近并发请求；8）临时目录权限与清理机制 master 无实现，必须新增 Web 层治理。
+- 一致意见：同意复用 doc_generator.parsers.parse_file 作为唯一解析入口，避免 Web 层重复实现文本、PDF、Excel 解析逻辑。, 同意复用 doc_generator.renderers.write_report 生成报告，默认 Markdown；如支持 TXT，也必须走现有 TXT 分支。, 同意保留 CLI 行为：doc_generator/cli.py、doc_generator/__main__.py、parse_file 和 write_report 的现有语义不应为 Web 需求改变。, 同意 Web 层新增独立入口，例如 doc_generator/web.py 或 doc_generator/web_app.py，作为上传、解析、生成报告、下载的编排层。, 同意上传扩展名白名单必须与 doc_generator/parsers.py:13 的 SUPPORTED_EXTENSIONS 对齐，且不支持类型不得进入 parse_file。, 同意解析部分失败时沿用 CLI 的 documents + errors 模型：成功文件继续写入报告，失败信息进入报告并在页面提示部分失败。, 同意下载接口只能接受服务端生成的高熵 report_id 或 task_id/report_id，不能接受客户端路径、文件名、绝对路径或 ../。, 同意 Web 场景不得在线渲染报告正文，只展示状态、错误摘要和下载链接，以降低 XSS 暴露面。, 同意必须新增 Web 自动化测试，同时保留现有 tests/test_doc_generator.py 中 CLI/parser 回归覆盖。
+- 分歧意见：Web 技术栈仍未被需求、服务知识库或 master 代码固化；master 没有 Flask、FastAPI、Django 或标准库 HTTP 服务实现可继承，因此不能在原有代码解读阶段批准具体框架。, 新增依赖、安装方式、启动命令、默认 host、port 和运行方式仍缺少既有约束；这些只能在架构方案或交付说明中新增约定。, 单文件大小、单次上传总大小、最大文件数量、请求处理超时、报告保留时间和清理周期不是 master 既有能力，当前只能建议保守默认值，不能视为已有业务口径。, 临时目录权限、清理触发时机、清理失败是否记录日志或静默保留，在 master 与服务知识库中均无标准实现。, 全部解析失败时是否必须提供错误报告下载，虽然与 doc_generator/cli.py:27 的容错语义一致，但需求表述仍是“按约定生成或提供”，建议在下一环节明确为强制生成 Markdown 错误报告。, source_path 脱敏策略未在需求中明确；从 doc_generator/renderers.py:40 可确认必须处理，但展示为原始文件名还是 upload/<safe-display-name> 仍需最终定稿。, 无登录认证在范围外，因此只能实现请求级或随机 ID 级访问隔离，不能宣称用户级越权控制。, 并发隔离验收强度尚未量化；原有 tests/test_doc_generator.py 只覆盖 CLI/parser，不覆盖 Web 多请求或并发场景。
+- 识别风险：如果上传文件直接使用浏览器提交的原始 filename 落盘，会引入路径穿越、重名覆盖、特殊字符绕过和跨请求覆盖风险。, 如果下载接口接受 path、filename、report_path 或可预测文件名，会引入任意文件读取、跨任务下载和报告串读风险。, 如果 parse_file 解析临时文件后直接把 ParsedDocument 传给 write_report，render_markdown 会输出真实 source_path，导致报告暴露服务器临时目录或绝对路径。, 如果为脱敏而修改 parsers.py 或 renderers.py 的公共行为，可能破坏 CLI 报告路径展示和现有单元测试预期。, 如果缺少单文件大小、总大小、数量和请求超时限制，PDF、Excel 或批量上传可能造成 CPU、内存、磁盘资源耗尽。, 如果 Web 层没有兜底 ParseError、ReportWriteError、OSError 和未知异常，损坏 PDF、写报告失败或文件系统异常可能导致 500、堆栈泄露或服务崩溃。, 如果临时文件和报告没有保留时间与清理机制，长期运行会残留用户上传内容并消耗磁盘。, 如果清理策略过早、未按任务目录隔离或未校验路径归属，可能误删其他请求报告或导致刚生成的下载链接失效。, 如果首页展示原始文件名或错误信息时未做 HTML 转义，即使不在线预览报告，也可能在状态展示区域产生 XSS 风险。, 如果新增依赖未写入 requirements.txt 或未提供启动说明，验收方无法稳定复现 Web 服务。, 如果只新增 Web 测试而不运行现有 CLI 回归，可能遗漏命令行功能退化。, 如果不支持扩展名文件进入 parse_file 或被按内容猜测解析，会偏离扩展名白名单安全要求。
+- 后续建议：新增 Web 编排模块，保持 doc_generator/cli.py、doc_generator/__main__.py、doc_generator/parsers.py 和 doc_generator/renderers.py 的既有公共语义稳定。, Web 框架作为下一环节架构决策；若业务无指定，建议选择轻量框架并在交付说明中固化依赖、安装命令、启动命令、监听地址和端口。, 上传前先校验扩展名白名单，白名单直接复用或对齐 SUPPORTED_EXTENSIONS；空文件列表、超数量、超大小和不支持扩展名应在 Web 层拒绝。, 建议默认配置为可调整项：host 127.0.0.1、port 8000、单文件 10MB、单次总量 30MB、最多 5 个文件、请求处理超时 60 秒、上传和报告保留 24 小时。, 每个上传请求创建独立高熵 task_id 目录，目录权限尽量限制为 0700；上传落盘名使用服务端生成 uuid 或 secrets token，并仅保留合法后缀。, 原始文件名只作为展示元数据保存，展示前进行 HTML 转义和长度限制，不得作为服务器路径或下载定位依据。, 报告写入当前 task 隔离目录或其 report 子目录，report_id 使用 secrets.token_urlsafe 级别不可预测标识，下载时由服务端映射到报告路径。, 下载接口只接受 report_id 或 task_id/report_id；拒绝路径、绝对路径、URL 编码路径穿越、../ 和原始文件名；未知报告返回 404 或用户可理解错误。, 调用 parse_file 后，在 Web 层构造新的 ParsedDocument 脱敏对象，仅替换 source_path 为原始展示文件名或 upload/<safe-display-name>，sections、file_type、title 保持解析结果不变。, Web 编排沿用 CLI 容错模型：documents 收集成功解析结果，errors 收集可理解错误；即使全部解析失败也调用 write_report 生成 Markdown 错误报告，除非报告写入失败。, 清理策略建议在服务启动时和每次新请求前 opportunistic 清理过期 task 目录；清理失败不影响当前请求，但不应暴露内部路径。, 首页只展示上传控件、支持格式说明、处理状态、成功/失败数量、错误摘要和下载链接，不在线渲染 Markdown 报告正文。, 新增测试覆盖首页、合法 txt 上传、合法 xlsx 上传、可提取文本 PDF、损坏 PDF 错误报告、不支持类型不调用解析、下载成功、报告不存在、路径穿越防护、连续两次上传隔离、至少 2 个近并发上传隔离、超大小和超数量限制。, 交付前继续运行 python -m py_compile doc_generator/*.py 和 python -m unittest discover -s tests，确保现有 CLI 功能不退化。
+
+### 专家 3：验收与风险解读专家
+
+- 专家标识：E03-验收与风险解读专家
+- 负责事项：验收标准、测试证据、非功能要求、交付风险
+- 使用模型：gpt-5.3-codex
+- 专家打分：89
+- 是否通过：False
+- 最终结论：未通过，需要继续沟通或补充解读
+- 他做了什么：本需求是在现有 Python CLI 文件解析说明文档生成器上新增 Web 上传与下载入口。master 代码中已有 doc_generator.parsers.parse_file 支持 .txt、.text、.md、.pdf、.xlsx、.xls，已有 doc_generator.renderers.write_report 支持 Markdown 默认输出和 .txt 输出，CLI 已具备部分失败继续生成含错误信息报告的行为；但 master 没有 Web 服务、上传隔离、下载授权、大小限制、临时目录清理、Web 自动化测试或交付运行说明。验收应围绕“Web 入口不破坏 CLI、上传前白名单校验、安全落盘、复用 parse_file/write_report、报告下载、安全隔离、错误报告、路径脱敏、自动化测试证据”展开。上一轮裁判反馈中的未固化项本轮修正为验收前置条件：Web 技术栈、启动命令、默认 host/port、上传限制、请求超时、保留时间、清理策略、损坏文件报告策略、source_path 脱敏策略、并发隔离测试基线都必须在方案或交付说明中固化；在未固化前不能认为验收口径已完全闭合。
+- 一致意见：同意上一轮关于“Web 技术栈未固化”的问题；本轮不再假定 Flask、FastAPI 或标准库 HTTP，而是要求交付方案明确选型、依赖、安装方式、启动命令、监听地址和端口，并纳入验收材料。, 同意上一轮关于“默认限制值未确认”的问题；本轮将单文件大小、单次总大小、最大文件数、请求超时、保留时间和清理周期定义为必须可配置并在交付说明中明确的验收项。, 同意上一轮关于“损坏 PDF 或全部失败时报告策略有歧义”的问题；结合 master CLI 行为，验收建议固化为：只要 write_report 成功，即使全部解析失败，也应生成包含错误信息的 Markdown 报告并提供下载，同时页面显示失败或部分失败。, 同意上一轮关于“source_path 脱敏”的问题；由于 renderers.render_markdown 会输出 document.source_path，Web 层必须在调用 write_report 前构造脱敏 ParsedDocument，避免报告中出现服务器临时目录或绝对路径。, 同意上一轮关于“不能破坏 CLI 行为”的问题；新增 Web 编排应保持 doc_generator.cli、doc_generator.parsers.parse_file、doc_generator.renderers.write_report 的既有公共语义稳定，CLI 现有单测必须继续通过。, 同意上一轮关于“无登录认证只能做到请求级或报告 ID 级隔离”的问题；本期验收不得宣称用户级访问控制，只验收高熵 task_id/report_id、隔离目录和不可路径化下载带来的访问隔离。, 同意上一轮关于“并发隔离测试不足”的问题；本轮将连续两次上传和至少 2 个并发或模拟并发上传生成不同报告且内容不串读，列为必测证据。, 同意上一轮关于“清理策略未固化”的问题；本轮要求明确临时目录根路径、目录权限、保留时间、清理触发时机和清理失败行为，且清理失败不得影响当前请求可用性。, 同意需求中“本期只下载不在线渲染报告”的安全边界；验收应确认页面只展示状态、错误摘要和下载链接，不展示 Markdown 报告正文，以降低 XSS 风险。, 同意已有服务知识库为空这一事实；因此不能引用组织内既有 Web 框架、安全中间件或部署规范，只能基于需求和 master 代码提出验收约束。
+- 分歧意见：Web 技术栈仍未由需求方或终极裁判正式指定；验收专家可以要求“交付说明必须固化”，但不能替需求方确认 Flask、FastAPI 或标准库方案，因此 approved 为 false。, 新增依赖、默认启动命令、host、port 和运行方式尚未形成统一口径；这些是可复现验收的前置条件，当前仍不能视为已批准。, 单文件大小、单次上传总大小、最大文件数量、请求超时、报告保留时间和清理周期仍未被需求方确认；可以采用保守默认值作为建议，但仍属于待确认验收参数。, 损坏 PDF 或全部解析失败时是否强制提供可下载错误报告仍需最终裁判确认；本专家基于现有 CLI 行为建议强制生成，但该口径尚未成为最终批准项。, source_path 脱敏展示格式尚未最终统一；本专家建议使用原始文件名的安全展示值或 upload/<safe-display-name>，但仍需在交付方案中明确唯一标准。, 临时目录权限、清理触发方式、清理失败是否记录日志以及日志中是否脱敏尚未明确；这会影响安全验收和运维可接受性。, 并发隔离验收强度尚未完全量化；本专家建议至少 2 个并发或模拟并发请求，但仍需最终确认是否满足生产级验收。
+- 识别风险：如果上传落盘直接使用浏览器提交的原始 filename，存在路径穿越、同名覆盖、特殊字符绕过、跨请求覆盖和安全审计困难风险。, 如果下载接口接受 path、filename、绝对路径、相对路径或可预测报告名，存在任意文件读取、越权下载、跨任务串读和报告泄露风险。, 如果 Web 层直接把 parse_file 返回的 ParsedDocument 传给 write_report，renderers 会输出真实临时路径，违反“报告内容不暴露服务器绝对路径”的验收标准。, 如果为脱敏而修改 parsers 或 renderers 的公共行为，可能改变 CLI 生成报告格式，导致 README 中既有 CLI 行为和 tests/test_doc_generator.py 回归失败。, 如果未设置扩展名白名单，或不支持类型仍进入 parse_file、内容嗅探或执行路径，可能违反安全要求并扩大攻击面。, 如果缺少单文件大小、总大小、文件数量和请求超时限制，PDF、Excel 或批量上传可能导致 CPU、内存、磁盘和工作线程耗尽。, 如果 Web 层没有兜底 ParseError、ReportWriteError、OSError 和未知异常，损坏文件或写报告失败可能导致 500、堆栈泄露或服务进程不可用。, 如果损坏 PDF 或全部解析失败时不生成错误报告，可能不符合现有 CLI 容错语义，也无法满足“包含错误信息的报告”类验收期望。, 如果临时上传文件和报告没有保留时间与清理机制，长期运行会积累用户文件内容，造成磁盘耗尽和敏感数据残留。, 如果清理策略过早或没有隔离任务目录，可能导致刚生成的下载链接失效，或误删其他请求的上传文件和报告。, 如果首页展示原始文件名、错误信息或处理状态时未进行 HTML 转义，即使不在线渲染报告正文，也可能引入反射型或存储型 XSS 风险。, 如果新增依赖没有写入 requirements.txt 或交付说明没有启动命令，验收方无法稳定复现 Web 服务和自动化测试。, 如果 Web 测试只覆盖成功上传，不覆盖不支持类型、损坏 PDF、路径穿越、报告不存在、大小限制、数量限制和隔离场景，测试证据不足以支撑生产交付。, 如果没有登录认证却在文档中承诺用户级权限隔离，交付说明会高估安全能力；本期只能承诺基于高熵随机 ID 和隔离目录的访问隔离。, 如果报告 ID 熵不足或生命周期过长，未登录下载链接可能被猜测、转发或长期访问，带来数据泄露风险。
+- 后续建议：将验收前置条件固化为交付说明必填项：Web 技术栈、新增依赖、安装命令、启动命令、默认 host、默认 port、配置方式和运行示例。, 建议默认配置采用保守且可配置的值：host 127.0.0.1、port 8000、单文件 10MB、单次总量 30MB、最多 5 个文件、请求处理超时 60 秒、上传文件和报告保留 24 小时；若需求方不同意，应在实现前给出替代值。, 上传验收应检查：空文件列表被拒绝、不支持扩展名被拒绝、超大小被拒绝、超数量被拒绝，且这些拒绝路径不得调用 parse_file。, 安全落盘验收应检查：每个请求创建独立高熵 task_id 目录，目录权限尽量限制为 0700，上传文件使用服务端生成的随机安全文件名并保留合法后缀，原始文件名只用于展示元数据。, 报告生成验收应检查：Web 层复用 parse_file 和 write_report；默认生成 Markdown；若支持 TXT，必须走 write_report 的 .txt 分支，不新增独立渲染逻辑。, 路径脱敏验收应检查：下载报告中不得包含 /tmp、工作区路径、应用临时目录、绝对路径或内部部署路径；报告中的路径字段应为原始展示名或约定的相对标识。, 错误报告验收建议固化为：解析部分失败或全部失败时，只要报告写入成功，页面显示失败或部分失败，并提供包含错误信息的 Markdown 报告下载；报告写入失败时页面显示明确失败且服务保持可用。, 下载接口验收应检查：只接受服务端生成的不可预测 report_id 或 task_id/report_id；不接受 path、filename、绝对路径、../、URL 编码路径穿越或任意服务器路径；未知报告返回 404 或等价用户可理解错误。, 首页验收应检查：可看到文件选择控件、上传按钮、支持格式说明、处理结果展示区域；状态展示必须 HTML 转义文件名和错误信息。, 功能验收测试必须覆盖：合法 .txt 上传后报告包含“文件解析说明文档”、成功解析文件数和原文本内容；合法 .xlsx 上传后报告包含工作表名称、行列统计和单元格内容；可提取文本 PDF 上传后报告包含 PDF 文本。, 异常验收测试必须覆盖：损坏 PDF 服务不崩溃、页面有可理解失败提示、报告包含错误信息；不支持扩展名提示不支持且不解析；报告不存在返回 404；大小或数量超限页面有明确错误且服务可用。, 隔离验收测试必须覆盖：连续两次上传生成不同下载链接和不同报告内容；至少 2 个并发或模拟并发请求不得互相覆盖、串读或下载错文件。, 安全验收测试必须覆盖：下载接口对 ../、绝对路径、URL 编码路径穿越、伪造 report_id、原始文件名参数均不能读取服务器任意文件。, 回归验收必须运行并保留证据：python -m py_compile doc_generator/*.py 和 python -m unittest discover -s tests；现有 CLI 用法、输出格式和返回码不应退化。, 清理策略应明确：服务启动时和每次新请求前执行过期清理；清理范围只限应用专属临时根目录下的过期任务目录；清理失败不得导致服务崩溃，错误记录不得暴露用户文件内容或服务器路径。, 交付说明应明确范围外能力不会实现：OCR、加密 PDF 解密、AI 摘要、复杂 Excel 公式计算、PDF/Word 导出、在线 HTML 预览、上传进度条、历史报告列表、登录认证、病毒扫描、对象存储和异步任务队列。
 
-from datetime import date, datetime
-from pathlib import Path
-from typing import Any
-
-from .models import ParsedDocument, ParsedSection, ParseError
-
-TEXT_EXTENSIONS = {".txt", ".text", ".md"}
-PDF_EXTENSIONS = {".pdf"}
-EXCEL_EXTENSIONS = {".xlsx", ".xls"}
-SUPPORTED_EXTENSIONS = TEXT_EXTENSIONS | PDF_EXTENSIONS | EXCEL_EXTENSIONS
-
-
-def parse_file(source_path: str | Path) -> ParsedDocument:
-    path = Path(source_path)
-    suffix = path.suffix.lower()
-
-    if not path.exists():
-        raise ParseError(f"文件不存在: {path}")
-    if not path.is_file():
-        raise ParseError(f"不是普通文件: {path}")
-    if suffix not in SUPPORTED_EXTENSIONS:
-        supported = ", ".join(sorted(SUPPORTED_EXTENSIONS))
-        raise ParseError(f"不支持的文件类型: {suffix or '无扩展名'}，支持类型: {supported}")
-
-    if suffix in TEXT_EXTENSIONS:
-        return _parse_text(path)
-    if suffix in PDF_EXTENSIONS:
-        return _parse_pdf(path)
-    if suffix == ".xlsx":
-        return _parse_xlsx(path)
-    return _parse_xls(path)
-
-
-def _parse_text(path: Path) -> ParsedDocument:
-    try:
-        text = path.read_text(encoding="utf-8")
-    except UnicodeDecodeError as exc:
-        raise ParseError(f"文本编码解析失败: {path}: {exc}") from exc
-    except OSError as exc:
-        raise ParseError(f"文本读取失败: {path}: {exc}") from exc
-
-    return ParsedDocument(
-        source_path=str(path),
-        file_type="text",
-        title=path.name,
-        sections=[ParsedSection(name="内容", kind="text", text=text)],
-    )
-
-
-def _parse_pdf(path: Path) -> ParsedDocument:
-    try:
-        from pypdf import PdfReader
-    except ImportError as exc:
-        raise ParseError("PDF 解析依赖未安装: pypdf") from exc
-
-    try:
-        reader = PdfReader(str(path))
-        if reader.is_encrypted:
-            decrypt_result = reader.decrypt("")
-            if decrypt_result == 0:
-                raise ParseError(f"PDF 文件已加密且无法解析: {path}")
-
-        sections: list[ParsedSection] = []
-        for index, page in enumerate(reader.pages, start=1):
-            try:
-                text = page.extract_text() or ""
-            except Exception as exc:  # pypdf may raise several parser-specific errors.
-                raise ParseError(f"PDF 第 {index} 页解析失败: {path}: {exc}") from exc
-            sections.append(ParsedSection(name=f"第 {index} 页", kind="text", text=text.strip()))
-    except ParseError:
-        raise
-    except Exception as exc:
-        raise ParseError(f"PDF 解析失败: {path}: {exc}") from exc
-
-    if not sections:
-        sections.append(ParsedSection(name="PDF", kind="text", text=""))
-
-    return ParsedDocument(
-        source_path=str(path),
-        file_type="pdf",
-        title=path.name,
-        sections=sections,
-    )
-
-
-def _parse_xlsx(path: Path) -> ParsedDocument:
-    try:
-        from openpyxl import load_workbook
-    except ImportError as exc:
-        raise ParseError("Excel 解析依赖未安装: openpyxl") from exc
-
-    workbook = None
-    try:
-        workbook = load_workbook(path, read_only=True, data_only=True)
-        sections = []
-        for sheet_name in workbook.sheetnames:
-            worksheet = workbook[sheet_name]
-            rows = [[_cell_to_text(cell) for cell in row] for row in worksheet.iter_rows(values_only=True)]
-            sections.append(ParsedSection(name=sheet_name, kind="table", rows=rows))
-    except Exception as exc:
-        raise ParseError(f"Excel 解析失败: {path}: {exc}") from exc
-    finally:
-        if workbook is not None:
-            workbook.close()
-
-    return ParsedDocument(
-        source_path=str(path),
-        file_type="excel",
-        title=path.name,
-        sections=sections,
-    )
-
-
-def _parse_xls(path: Path) -> ParsedDocument:
-    try:
-        import xlrd
-    except ImportError as exc:
-        raise ParseError("Excel 解析依赖未安装: xlrd") from exc
-
-    try:
-        workbook = xlrd.open_workbook(str(path))
-        sections = []
-        for sheet in workbook.sheets():
-            rows = []
-            for row_index in range(sheet.nrows):
-                row = [_cell_to_text(sheet.cell_value(row_index, col_index)) for col_index in range(sheet.ncols)]
-                rows.append(row)
-            sections.append(ParsedSection(name=sheet.name, kind="table", rows=rows))
-    except Exception as exc:
-        raise ParseError(f"Excel 解析失败: {path}: {exc}") from exc
-
-    return ParsedDocument(
-        source_path=str(path),
-        file_type="excel",
-        title=path.name,
-        sections=sections,
-    )
-
-
-def _cell_to_text(value: Any) -> str:
-    if value is None:
-        return ""
-    if isinstance(value, datetime):
-        return value.isoformat(sep=" ")
-    if isinstance(value, date):
-        return value.isoformat()
-    return str(value)
-
-
---- /dev/null
-+++ b/doc_generator/renderers.py
-from __future__ import annotations
-
-from pathlib import Path
-from typing import Iterable, Sequence
-
-from .models import ParsedDocument, ParsedSection, ReportWriteError
-
-
-def write_report(output_path: str | Path, documents: Iterable[ParsedDocument], errors: Sequence[str]) -> Path:
-    path = Path(output_path)
-    documents = list(documents)
-
-    if path.suffix.lower() == ".txt":
-        content = render_text(documents, errors)
-    else:
-        content = render_markdown(documents, errors)
-
-    try:
-        if path.parent != Path("."):
-            path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
-    except OSError as exc:
-        raise ReportWriteError(f"说明文档写入失败: {path}: {exc}") from exc
-
-    return path
-
-
-def render_markdown(documents: Sequence[ParsedDocument], errors: Sequence[str]) -> str:
-    lines = [
-        "# 文件解析说明文档",
-        "",
-        f"- 成功解析文件数：{len(documents)}",
-        f"- 失败文件数：{len(errors)}",
-        "",
-    ]
-
-    if documents:
-        lines.extend(["## 解析内容", ""])
-        for document in documents:
-            lines.extend(
-                [
-                    f"### 文件：{_escape_inline(document.title)}",
-                    "",
-                    f"- 路径：`{_escape_inline(document.source_path)}`",
-                    f"- 类型：{_escape_inline(document.file_type)}",
-                    f"- 区块数：{len(document.sections)}",
-                    "",
-                ]
-            )
-            for section in document.sections:
-                lines.extend(_render_section_markdown(section))
-
-    if errors:
-        lines.extend(["## 错误信息", ""])
-        for error in errors:
-            lines.append(f"- {error}")
-        lines.append("")
-
-    return "\n".join(lines).rstrip() + "\n"
-
-
-def render_text(documents: Sequence[ParsedDocument], errors: Sequence[str]) -> str:
-    lines = [
-        "文件解析说明文档",
-        f"成功解析文件数: {len(documents)}",
-        f"失败文件数: {len(errors)}",
-        "",
-    ]
-
-    for document in documents:
-        lines.extend(
-            [
-                f"文件: {document.title}",
-                f"路径: {document.source_path}",
-                f"类型: {document.file_type}",
-                f"区块数: {len(document.sections)}",
-                "",
-            ]
-        )
-        for section in document.sections:
-            lines.append(f"区块: {section.name}")
-            if section.kind == "table":
-                lines.extend(_render_table_text(section))
-            else:
-                lines.append(section.text if section.text else "无可提取文本")
-            lines.append("")
-
-    if errors:
-        lines.append("错误信息:")
-        for error in errors:
-            lines.append(f"- {error}")
-        lines.append("")
-
-    return "\n".join(lines).rstrip() + "\n"
-
-
-def _render_section_markdown(section: ParsedSection) -> list[str]:
-    lines = [f"#### 区块：{_escape_inline(section.name)}", ""]
-
-    if section.kind == "table":
-        row_count = len(section.rows)
-        col_count = max((len(row) for row in section.rows), default=0)
-        lines.extend([f"- 行数：{row_count}", f"- 列数：{col_count}", ""])
-        if section.rows:
-            lines.extend(_rows_to_markdown_table(section.rows))
-        else:
-            lines.append("_空工作表_")
-        lines.append("")
-        return lines
-
-    lines.extend([f"- 字符数：{len(section.text)}", ""])
-    if section.text:
-        lines.append(_safe_code_block(section.text))
-    else:
-        lines.append("_无可提取文本_")
-    lines.append("")
-    return lines
-
-
-def _render_table_text(section: ParsedSection) -> list[str]:
-    row_count = len(section.rows)
-    col_count = max((len(row) for row in section.rows), default=0)
-    lines = [f"行数: {row_count}", f"列数: {col_count}"]
-    if not section.rows:
-        lines.append("空工作表")
-        return lines
-
-    for row in section.rows:
-        padded = row + [""] * (col_count - len(row))
-        lines.append("\t".join(padded))
-    return lines
-
-
-def _rows_to_markdown_table(rows: Sequence[Sequence[str]]) -> list[str]:
-    col_count = max((len(row) for row in rows), default=0)
-    headers = [f"列{i}" for i in range(1, col_count + 1)]
-    lines = [
-        "| " + " | ".join(headers) + " |",
-        "| " + " | ".join(["---"] * col_count) + " |",
-    ]
-    for row in rows:
-        padded = list(row) + [""] * (col_count - len(row))
-        lines.append("| " + " | ".join(_escape_table_cell(cell) for cell in padded) + " |")
-    return lines
-
-
-def _safe_code_block(text: str) -> str:
-    fence = "```"
-    while fence in text:
-        fence += "`"
-    return f"{fence}\n{text}\n{fence}"
-
-
-def _escape_inline(text: str) -> str:
-    return text.replace("`", "\\`")
-
-
-def _escape_table_cell(text: str) -> str:
-    return text.replace("|", "\\|").replace("\r\n", "<br>").replace("\n", "<br>").replace("\r", "<br>")
-
-
---- /dev/null
-+++ b/requirements.txt
-pypdf>=4.0,<6.0
-openpyxl>=3.1,<4.0
-xlrd>=2.0,<3.0
-
-
---- /dev/null
-+++ b/tests/__pycache__/test_doc_generator.cpython-313-pytest-9.0.3.pyc
-<binary file>
-
---- /dev/null
-+++ b/tests/__pycache__/test_doc_generator.cpython-313.pyc
-<binary file>
-
---- /dev/null
-+++ b/tests/test_doc_generator.py
-from __future__ import annotations
-
-import tempfile
-import unittest
-from pathlib import Path
-
-from openpyxl import Workbook
-
-from doc_generator.cli import main
-from doc_generator.parsers import parse_file
-
-
-class DocGeneratorTests(unittest.TestCase):
-    def test_text_file_generates_markdown_report(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            input_path = root / "sample.txt"
-            output_path = root / "report.md"
-            input_path.write_text("Hello text\n第二行", encoding="utf-8")
-
-            exit_code = main([str(input_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 0)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("Hello text", report)
-            self.assertIn("第二行", report)
-
-    def test_pdf_file_extracts_text(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            pdf_path = Path(temp_dir) / "sample.pdf"
-            _write_minimal_pdf(pdf_path, "Hello PDF")
-
-            document = parse_file(pdf_path)
-
-            self.assertEqual(document.file_type, "pdf")
-            extracted_text = "\n".join(section.text for section in document.sections)
-            self.assertIn("Hello PDF", extracted_text)
-
-    def test_excel_file_reads_multiple_sheets(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            excel_path = root / "sample.xlsx"
-            output_path = root / "excel_report.md"
-            workbook = Workbook()
-            sheet = workbook.active
-            sheet.title = "Users"
-            sheet.append(["name", "age"])
-            sheet.append(["Alice", 30])
-            second_sheet = workbook.create_sheet("Notes")
-            second_sheet.append(["note"])
-            second_sheet.append(["ready"])
-            workbook.save(excel_path)
-            workbook.close()
-
-            exit_code = main([str(excel_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 0)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("Users", report)
-            self.assertIn("Alice", report)
-            self.assertIn("Notes", report)
-            self.assertIn("ready", report)
-
-    def test_unsupported_type_writes_error_report_without_crashing(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            input_path = root / "sample.bin"
-            output_path = root / "report.md"
-            input_path.write_bytes(b"binary")
-
-            exit_code = main([str(input_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 1)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("不支持的文件类型", report)
-
-    def test_damaged_pdf_writes_error_report_without_crashing(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            input_path = root / "broken.pdf"
-            output_path = root / "report.md"
-            input_path.write_text("not a pdf", encoding="utf-8")
-
-            exit_code = main([str(input_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 1)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("PDF 解析失败", report)
-
-    def test_txt_output_can_be_written(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            input_path = root / "sample.text"
-            output_path = root / "report.txt"
-            input_path.write_text("plain report", encoding="utf-8")
-
-            exit_code = main([str(input_path), "-o", str(output_path)])
-
-            self.assertEqual(exit_code, 0)
-            report = output_path.read_text(encoding="utf-8")
-            self.assertIn("文件解析说明文档", report)
-            self.assertIn("plain report", report)
-
-
-def _write_minimal_pdf(path: Path, text: str) -> None:
-    escaped_text = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-    stream = f"BT\n/F1 24 Tf\n100 700 Td\n({escaped_text}) Tj\nET\n".encode("utf-8")
-    objects = [
-        b"<< /Type /Catalog /Pages 2 0 R >>",
-        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        b"<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> >> /MediaBox [0 0 612 792] /Contents 5 0 R >>",
-        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-        b"<< /Length " + str(len(stream)).encode("ascii") + b" >>\nstream\n" + stream + b"endstream",
-    ]
-
-    pdf = b"%PDF-1.4\n"
-    offsets = []
-    for index, obj in enumerate(objects, start=1):
-        offsets.append(len(pdf))
-        pdf += f"{index} 0 obj\n".encode("ascii") + obj + b"\nendobj\n"
-
-    xref_offset = len(pdf)
-    pdf += f"xref\n0 {len(objects) + 1}\n".encode("ascii")
-    pdf += b"0000000000 65535 f \n"
-    for offset in offsets:
-        pdf += f"{offset:010d} 00000 n \n".encode("ascii")
-    pdf += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref_offset}\n%%EOF\n".encode("ascii")
-
-    path.write_bytes(pdf)
-
-
-if __name__ == "__main__":
-    unittest.main()
 
